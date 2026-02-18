@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Past Simple vs Past Continuous - B1 Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #f5576c;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .instructions {
+            background: #fff0f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #f5576c;
+        }
+
+        .instructions h3 {
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .exercise {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .exercise:hover {
+            background: #f5f5f5;
+        }
+
+        .exercise.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .exercise.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .sentence {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .gap-section {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .gap-label {
+            font-weight: bold;
+            color: #f5576c;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            border-color: #f5576c;
+            background: #fff0f5;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option.selected {
+            border-color: #f5576c;
+            background: #fff0f5;
+        }
+
+        .option.correct-answer {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.wrong-answer {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 87, 108, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff0f5;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 2em;
+            color: #f5576c;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Past Simple vs Past Continuous</h1>
+        <p class="subtitle">Nivel B1 - 30 Ejercicios con 2 Huecos</p>
+
+        <div class="instructions">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Cada frase tiene <strong>2 huecos</strong> que debes completar</li>
+                <li>Usa <strong>Past Simple</strong> para acciones completadas en el pasado</li>
+                <li>Usa <strong>Past Continuous</strong> para acciones en progreso en el pasado</li>
+                <li>A menudo, una acción interrumpe a otra: la acción larga va en Past Continuous y la corta en Past Simple</li>
+                <li>Haz clic en "Comprobar Respuestas" al terminar</li>
+            </ul>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0/30</div>
+        </div>
+
+        <div id="exercises"></div>
+
+        <div class="button-container">
+            <button onclick="checkAnswers()">✓ Comprobar Respuestas</button>
+            <button class="reset-btn" onclick="resetExercises()">↺ Reiniciar</button>
+        </div>
+
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            { 
+                sentence: "While I ___ (1) ___ to school, I ___ (2) ___ my old friend Sarah.",
+                gap1: { options: ["walked", "was walking", "walk", "am walking"], answer: 1 },
+                gap2: { options: ["met", "was meeting", "meet", "am meeting"], answer: 0 },
+                explanation: "Acción en progreso (walking) interrumpida por acción corta (met)"
+            },
+            { 
+                sentence: "They ___ (1) ___ dinner when the lights ___ (2) ___ out.",
+                gap1: { options: ["had", "were having", "have", "are having"], answer: 1 },
+                gap2: { options: ["went", "were going", "go", "are going"], answer: 0 },
+                explanation: "Acción en progreso (having dinner) interrumpida por evento súbito (went out)"
+            },
+            { 
+                sentence: "What ___ (1) ___ you ___ (1) ___ when I ___ (2) ___ you yesterday?",
+                gap1: { options: ["did / do", "were / doing", "do / do", "are / doing"], answer: 1 },
+                gap2: { options: ["called", "was calling", "call", "am calling"], answer: 0 },
+                explanation: "Pregunta sobre acción en progreso (were doing) en momento específico (called)"
+            },
+            { 
+                sentence: "She ___ (1) ___ a book while her brother ___ (2) ___ video games.",
+                gap1: { options: ["read", "was reading", "reads", "is reading"], answer: 1 },
+                gap2: { options: ["played", "was playing", "plays", "is playing"], answer: 1 },
+                explanation: "Dos acciones simultáneas en progreso → ambas en Past Continuous"
+            },
+            { 
+                sentence: "I ___ (1) ___ my keys while I ___ (2) ___ in the park.",
+                gap1: { options: ["lost", "was losing", "lose", "am losing"], answer: 0 },
+                gap2: { options: ["jogged", "was jogging", "jog", "am jogging"], answer: 1 },
+                explanation: "Acción corta (lost) durante acción en progreso (was jogging)"
+            },
+            { 
+                sentence: "The students ___ (1) ___ notes when the teacher ___ (2) ___ a question.",
+                gap1: { options: ["took", "were taking", "take", "are taking"], answer: 1 },
+                gap2: { options: ["asked", "was asking", "asks", "is asking"], answer: 0 },
+                explanation: "Acción en progreso (taking notes) interrumpida (asked)"
+            },
+            { 
+                sentence: "It ___ (1) ___ heavily when we ___ (2) ___ the cinema.",
+                gap1: { options: ["rained", "was raining", "rains", "is raining"], answer: 1 },
+                gap2: { options: ["left", "were leaving", "leave", "are leaving"], answer: 0 },
+                explanation: "Condición en progreso (was raining) cuando ocurrió acción (left)"
+            },
+            { 
+                sentence: "Last night, I ___ (1) ___ TV when someone ___ (2) ___ at the door.",
+                gap1: { options: ["watched", "was watching", "watch", "am watching"], answer: 1 },
+                gap2: { options: ["knocked", "was knocking", "knocks", "is knocking"], answer: 0 },
+                explanation: "Acción en progreso (watching) interrumpida por evento súbito (knocked)"
+            },
+            { 
+                sentence: "They ___ (1) ___ married in 2015 and ___ (2) ___ to Italy for their honeymoon.",
+                gap1: { options: ["got", "were getting", "get", "are getting"], answer: 0 },
+                gap2: { options: ["went", "were going", "go", "are going"], answer: 0 },
+                explanation: "Dos acciones secuenciales completadas → ambas en Past Simple"
+            },
+            { 
+                sentence: "While the children ___ (1) ___ outside, their mother ___ (2) ___ lunch.",
+                gap1: { options: ["played", "were playing", "play", "are playing"], answer: 1 },
+                gap2: { options: ["prepared", "was preparing", "prepares", "is preparing"], answer: 1 },
+                explanation: "Dos acciones simultáneas en progreso → ambas en Past Continuous"
+            },
+            { 
+                sentence: "He ___ (1) ___ his arm while he ___ (2) ___ football.",
+                gap1: { options: ["broke", "was breaking", "breaks", "is breaking"], answer: 0 },
+                gap2: { options: ["played", "was playing", "plays", "is playing"], answer: 1 },
+                explanation: "Acción corta/súbita (broke) durante actividad en progreso (was playing)"
+            },
+            { 
+                sentence: "I ___ (1) ___ about you when you ___ (2) ___ me!",
+                gap1: { options: ["thought", "was thinking", "think", "am thinking"], answer: 1 },
+                gap2: { options: ["texted", "were texting", "text", "are texting"], answer: 0 },
+                explanation: "Estaba pensando (en progreso) cuando ocurrió la acción (texted)"
+            },
+            { 
+                sentence: "The phone ___ (1) ___ while I ___ (2) ___ a shower.",
+                gap1: { options: ["rang", "was ringing", "rings", "is ringing"], answer: 0 },
+                gap2: { options: ["had", "was having", "have", "am having"], answer: 1 },
+                explanation: "Interrupción (rang) durante acción en progreso (was having)"
+            },
+            { 
+                sentence: "We ___ (1) ___ at 7 am and ___ (2) ___ breakfast at 8.",
+                gap1: { options: ["woke up", "were waking up", "wake up", "are waking up"], answer: 0 },
+                gap2: { options: ["ate", "were eating", "eat", "are eating"], answer: 0 },
+                explanation: "Secuencia de acciones completadas → Past Simple para ambas"
+            },
+            { 
+                sentence: "She ___ (1) ___ to music while she ___ (2) ___ her homework.",
+                gap1: { options: ["listened", "was listening", "listens", "is listening"], answer: 1 },
+                gap2: { options: ["did", "was doing", "does", "is doing"], answer: 1 },
+                explanation: "Dos acciones simultáneas en progreso → Past Continuous"
+            },
+            { 
+                sentence: "When the accident ___ (1) ___, we ___ (2) ___ on the motorway.",
+                gap1: { options: ["happened", "was happening", "happens", "is happening"], answer: 0 },
+                gap2: { options: ["drove", "were driving", "drive", "are driving"], answer: 1 },
+                explanation: "Evento súbito (happened) durante acción en progreso (were driving)"
+            },
+            { 
+                sentence: "My parents ___ (1) ___ angry because I ___ (2) ___ home late.",
+                gap1: { options: ["got", "were getting", "get", "are getting"], answer: 0 },
+                gap2: { options: ["came", "was coming", "come", "am coming"], answer: 0 },
+                explanation: "Causa y efecto, ambas acciones completadas → Past Simple"
+            },
+            { 
+                sentence: "As I ___ (1) ___ the street, I ___ (2) ___ a strange noise.",
+                gap1: { options: ["crossed", "was crossing", "cross", "am crossing"], answer: 1 },
+                gap2: { options: ["heard", "was hearing", "hear", "am hearing"], answer: 0 },
+                explanation: "Durante acción en progreso (crossing), ocurrió algo (heard)"
+            },
+            { 
+                sentence: "The baby ___ (1) ___ when the dog ___ (2) ___ barking.",
+                gap1: { options: ["slept", "was sleeping", "sleeps", "is sleeping"], answer: 1 },
+                gap2: { options: ["started", "was starting", "starts", "is starting"], answer: 0 },
+                explanation: "Estado en progreso (sleeping) interrumpido por inicio de acción (started)"
+            },
+            { 
+                sentence: "Yesterday, I ___ (1) ___ three chapters and ___ (2) ___ all my emails.",
+                gap1: { options: ["wrote", "was writing", "write", "am writing"], answer: 0 },
+                gap2: { options: ["answered", "was answering", "answer", "am answering"], answer: 0 },
+                explanation: "Lista de acciones completadas en el pasado → Past Simple"
+            },
+            { 
+                sentence: "While she ___ (1) ___ for the bus, it ___ (2) ___ to rain.",
+                gap1: { options: ["waited", "was waiting", "waits", "is waiting"], answer: 1 },
+                gap2: { options: ["began", "was beginning", "begins", "is beginning"], answer: 0 },
+                explanation: "Durante espera (waiting), comenzó algo (began)"
+            },
+            { 
+                sentence: "They ___ (1) ___ TV when the program ___ (2) ___.",
+                gap1: { options: ["watched", "were watching", "watch", "are watching"], answer: 1 },
+                gap2: { options: ["ended", "was ending", "ends", "is ending"], answer: 0 },
+                explanation: "Acción en progreso (watching) hasta que finalizó (ended)"
+            },
+            { 
+                sentence: "I ___ (1) ___ him at the party but he ___ (2) ___ with his friends.",
+                gap1: { options: ["saw", "was seeing", "see", "am seeing"], answer: 0 },
+                gap2: { options: ["talked", "was talking", "talks", "is talking"], answer: 1 },
+                explanation: "Lo vi (saw) mientras él estaba hablando (was talking)"
+            },
+            { 
+                sentence: "When I ___ (1) ___ young, I ___ (2) ___ chocolate.",
+                gap1: { options: ["was", "were", "am", "is"], answer: 0 },
+                gap2: { options: ["loved", "was loving", "love", "am loving"], answer: 0 },
+                explanation: "Estado pasado (was) y sentimiento habitual en el pasado (loved) → Past Simple"
+            },
+            { 
+                sentence: "The sun ___ (1) ___ when we ___ (2) ___ at the beach.",
+                gap1: { options: ["shone", "was shining", "shines", "is shining"], answer: 1 },
+                gap2: { options: ["arrived", "were arriving", "arrive", "are arriving"], answer: 0 },
+                explanation: "Condición en progreso (was shining) cuando llegaron (arrived)"
+            },
+            { 
+                sentence: "He ___ (1) ___ the door and ___ (2) ___ into the room.",
+                gap1: { options: ["opened", "was opening", "opens", "is opening"], answer: 0 },
+                gap2: { options: ["walked", "was walking", "walks", "is walking"], answer: 0 },
+                explanation: "Secuencia de acciones completadas → Past Simple"
+            },
+            { 
+                sentence: "I ___ (1) ___ an email when my computer ___ (2) ___.",
+                gap1: { options: ["wrote", "was writing", "write", "am writing"], answer: 1 },
+                gap2: { options: ["crashed", "was crashing", "crashes", "is crashing"], answer: 0 },
+                explanation: "Acción en progreso (writing) interrumpida por fallo (crashed)"
+            },
+            { 
+                sentence: "While we ___ (1) ___ dinner, the waiter ___ (2) ___ a plate.",
+                gap1: { options: ["had", "were having", "have", "are having"], answer: 1 },
+                gap2: { options: ["dropped", "was dropping", "drops", "is dropping"], answer: 0 },
+                explanation: "Durante la cena (having), ocurrió accidente (dropped)"
+            },
+            { 
+                sentence: "Last summer, we ___ (1) ___ to Spain and ___ (2) ___ amazing time.",
+                gap1: { options: ["traveled", "were traveling", "travel", "are traveling"], answer: 0 },
+                gap2: { options: ["had", "were having", "have", "are having"], answer: 0 },
+                explanation: "Dos acciones completadas en el pasado → Past Simple"
+            },
+            { 
+                sentence: "She ___ (1) ___ when she ___ (2) ___ the sad news.",
+                gap1: { options: ["cried", "was crying", "cries", "is crying"], answer: 0 },
+                gap2: { options: ["received", "was receiving", "receives", "is receiving"], answer: 0 },
+                explanation: "Reacción (cried) ante evento (received) → ambas Past Simple para secuencia rápida"
+            }
+        ];
+
+        let answersChecked = false;
+
+        function createExercises() {
+            const container = document.getElementById('exercises');
+            exercises.forEach((ex, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise';
+                div.id = `ex${index}`;
+                
+                let gap1OptionsHTML = '';
+                ex.gap1.options.forEach((option, optIndex) => {
+                    gap1OptionsHTML += `
+                        <label class="option" id="option${index}_1_${optIndex}">
+                            <input type="radio" name="q${index}_1" value="${optIndex}" onchange="selectOption(${index}, 1, ${optIndex})">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                let gap2OptionsHTML = '';
+                ex.gap2.options.forEach((option, optIndex) => {
+                    gap2OptionsHTML += `
+                        <label class="option" id="option${index}_2_${optIndex}">
+                            <input type="radio" name="q${index}_2" value="${optIndex}" onchange="selectOption(${index}, 2, ${optIndex})">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="exercise-number">Ejercicio ${index + 1}</div>
+                    <div class="sentence">${ex.sentence}</div>
+                    
+                    <div class="gap-section">
+                        <span class="gap-label">Hueco 1:</span>
+                        <div class="options">
+                            ${gap1OptionsHTML}
+                        </div>
+                    </div>
+
+                    <div class="gap-section">
+                        <span class="gap-label">Hueco 2:</span>
+                        <div class="options">
+                            ${gap2OptionsHTML}
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(exerciseIndex, gapNumber, optionIndex) {
+            // Remove selected class from all options in this gap
+            const gap = gapNumber === 1 ? exercises[exerciseIndex].gap1 : exercises[exerciseIndex].gap2;
+            gap.options.forEach((_, i) => {
+                const optionLabel = document.getElementById(`option${exerciseIndex}_${gapNumber}_${i}`);
+                optionLabel.classList.remove('selected');
+            });
+            
+            // Add selected class to chosen option
+            const selectedOption = document.getElementById(`option${exerciseIndex}_${gapNumber}_${optionIndex}`);
+            selectedOption.classList.add('selected');
+        }
+
+        function checkAnswers() {
+            answersChecked = true;
+            let correct = 0;
+            const total = exercises.length;
+
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                
+                const selectedGap1 = document.querySelector(`input[name="q${index}_1"]:checked`);
+                const selectedGap2 = document.querySelector(`input[name="q${index}_2"]:checked`);
+                
+                let gap1Correct = false;
+                let gap2Correct = false;
+                let bothAnswered = selectedGap1 && selectedGap2;
+
+                // Check Gap 1
+                if (selectedGap1) {
+                    const userAnswer1 = parseInt(selectedGap1.value);
+                    gap1Correct = (userAnswer1 === ex.gap1.answer);
+
+                    ex.gap1.options.forEach((_, optIndex) => {
+                        const optionLabel = document.getElementById(`option${index}_1_${optIndex}`);
+                        optionLabel.classList.remove('selected');
+                        
+                        if (optIndex === ex.gap1.answer) {
+                            optionLabel.classList.add('correct-answer');
+                        } else if (optIndex === userAnswer1 && !gap1Correct) {
+                            optionLabel.classList.add('wrong-answer');
+                        }
+                    });
+                } else {
+                    const correctOption1 = document.getElementById(`option${index}_1_${ex.gap1.answer}`);
+                    correctOption1.classList.add('correct-answer');
+                }
+
+                // Check Gap 2
+                if (selectedGap2) {
+                    const userAnswer2 = parseInt(selectedGap2.value);
+                    gap2Correct = (userAnswer2 === ex.gap2.answer);
+
+                    ex.gap2.options.forEach((_, optIndex) => {
+                        const optionLabel = document.getElementById(`option${index}_2_${optIndex}`);
+                        optionLabel.classList.remove('selected');
+                        
+                        if (optIndex === ex.gap2.answer) {
+                            optionLabel.classList.add('correct-answer');
+                        } else if (optIndex === userAnswer2 && !gap2Correct) {
+                            optionLabel.classList.add('wrong-answer');
+                        }
+                    });
+                } else {
+                    const correctOption2 = document.getElementById(`option${index}_2_${ex.gap2.answer}`);
+                    correctOption2.classList.add('correct-answer');
+                }
+
+                // Provide feedback
+                if (gap1Correct && gap2Correct) {
+                    correct++;
+                    exerciseDiv.classList.remove('incorrect');
+                    exerciseDiv.classList.add('correct');
+                    feedbackDiv.className = 'feedback correct show';
+                    feedbackDiv.innerHTML = `✓ ¡Perfecto! Ambas respuestas correctas. ${ex.explanation}`;
+                } else if (!bothAnswered) {
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    let missing = [];
+                    if (!selectedGap1) missing.push("Hueco 1");
+                    if (!selectedGap2) missing.push("Hueco 2");
+                    feedbackDiv.innerHTML = `✗ Falta responder: ${missing.join(" y ")}. ${ex.explanation}`;
+                } else {
+                    exerciseDiv.classList.remove('correct');
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    let wrongParts = [];
+                    if (!gap1Correct) wrongParts.push(`Hueco 1: <strong>${ex.gap1.options[ex.gap1.answer]}</strong>`);
+                    if (!gap2Correct) wrongParts.push(`Hueco 2: <strong>${ex.gap2.options[ex.gap2.answer]}</strong>`);
+                    feedbackDiv.innerHTML = `✗ Respuestas correctas: ${wrongParts.join(", ")}. ${ex.explanation}`;
+                }
+            });
+
+            updateProgress(correct, total);
+            showScore(correct, total);
+            
+            // Disable all radio buttons after checking
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateProgress(correct, total) {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (correct / total) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${correct}/${total}`;
+        }
+
+        function showScore(correct, total) {
+            const scoreDiv = document.getElementById('score');
+            const percentage = Math.round((correct / total) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = '¡Excelente trabajo!';
+                emoji = '🌟';
+            } else if (percentage >= 75) {
+                message = '¡Muy bien!';
+                emoji = '👏';
+            } else if (percentage >= 60) {
+                message = '¡Buen intento!';
+                emoji = '👍';
+            } else {
+                message = 'Sigue practicando';
+                emoji = '💪';
+            }
+
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 10px;">${emoji}</div>
+                <div>${message}</div>
+                <div class="score-number">${correct}/${total}</div>
+                <div style="margin-top: 10px; color: #666;">${percentage}% correcto</div>
+            `;
+            scoreDiv.classList.add('show');
+        }
+
+        function resetExercises() {
+            answersChecked = false;
+            
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                
+                exerciseDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.classList.remove('show');
+                
+                // Reset Gap 1 options
+                ex.gap1.options.forEach((_, optIndex) => {
+                    const optionLabel = document.getElementById(`option${index}_1_${optIndex}`);
+                    optionLabel.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    const radio = document.querySelector(`input[name="q${index}_1"][value="${optIndex}"]`);
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    }
+                });
+
+                // Reset Gap 2 options
+                ex.gap2.options.forEach((_, optIndex) => {
+                    const optionLabel = document.getElementById(`option${index}_2_${optIndex}`);
+                    optionLabel.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    const radio = document.querySelector(`input[name="q${index}_2"][value="${optIndex}"]`);
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    }
+                });
+            });
+
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.classList.remove('show');
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0/30';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize exercises on page load
+        createExercises();
+    </script>
+</body>
+</html>

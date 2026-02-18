@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active & Passive Voice - B1/B2 Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #ff6b95;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .instructions {
+            background: #fff0f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ff6b95;
+        }
+
+        .instructions h3 {
+            color: #ff6b95;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .grammar-guide {
+            background: #e6f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #40a9ff;
+        }
+
+        .grammar-guide h4 {
+            color: #ff6b95;
+            margin-bottom: 10px;
+        }
+
+        .voice-example {
+            margin: 10px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .voice-example strong {
+            color: #ff6b95;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .exercise {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .exercise:hover {
+            background: #f5f5f5;
+        }
+
+        .exercise.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .exercise.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #ff6b95;
+            margin-bottom: 10px;
+        }
+
+        .sentence {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            border-color: #ff6b95;
+            background: #fff0f5;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option.selected {
+            border-color: #ff6b95;
+            background: #fff0f5;
+        }
+
+        .option.correct-answer {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.wrong-answer {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 149, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff0f5;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 2em;
+            color: #ff6b95;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Active & Passive Voice</h1>
+        <p class="subtitle">Nivel B1/B2 - 30 Ejercicios de Voz Activa y Pasiva</p>
+
+        <div class="grammar-guide">
+            <h4>📚 Guía de Voz Pasiva:</h4>
+            <div class="voice-example">
+                <strong>Activa:</strong> Someone stole my bike. (sujeto + verbo + objeto)
+            </div>
+            <div class="voice-example">
+                <strong>Pasiva:</strong> My bike was stolen (by someone). (objeto + be + participio)
+            </div>
+            <div class="voice-example">
+                <strong>Estructura:</strong> BE (en el tiempo verbal necesario) + PARTICIPIO PASADO
+            </div>
+            <div class="voice-example">
+                Present Simple: is/are + participio | Past Simple: was/were + participio
+            </div>
+            <div class="voice-example">
+                Present Perfect: has/have been + participio | Future: will be + participio
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Elige la forma correcta (activa o pasiva) según el contexto</li>
+                <li>Usa <strong>PASIVA</strong> cuando: el agente es desconocido, obvio, o no importante</li>
+                <li>Usa <strong>ACTIVA</strong> cuando: el sujeto que realiza la acción es importante</li>
+                <li>Presta atención al tiempo verbal requerido</li>
+                <li>Recuerda: "by + agente" es opcional en pasiva</li>
+                <li>Haz clic en "Comprobar Respuestas" al terminar</li>
+            </ul>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0/30</div>
+        </div>
+
+        <div id="exercises"></div>
+
+        <div class="button-container">
+            <button onclick="checkAnswers()">✓ Comprobar Respuestas</button>
+            <button class="reset-btn" onclick="resetExercises()">↺ Reiniciar</button>
+        </div>
+
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            { 
+                sentence: "This house ___ in 1920.", 
+                options: ["built", "was built", "is built", "has built"],
+                answer: 1, 
+                explanation: "Pasiva en Past Simple (fecha específica) → was/were + participio" 
+            },
+            { 
+                sentence: "Shakespeare ___ 'Romeo and Juliet'.", 
+                options: ["wrote", "was written", "is written", "has written"],
+                answer: 0, 
+                explanation: "Activa (el autor es importante) → Past Simple activo" 
+            },
+            { 
+                sentence: "English ___ in many countries around the world.", 
+                options: ["speaks", "is spoken", "spoke", "has spoken"],
+                answer: 1, 
+                explanation: "Pasiva en Present Simple (hecho general) → is/are + participio" 
+            },
+            { 
+                sentence: "The police ___ the thief yesterday.", 
+                options: ["arrested", "was arrested", "is arrested", "were arrested"],
+                answer: 0, 
+                explanation: "Activa (la policía = sujeto importante) → Past Simple activo" 
+            },
+            { 
+                sentence: "My car ___ at the moment.", 
+                options: ["repairs", "is repairing", "is being repaired", "has been repaired"],
+                answer: 2, 
+                explanation: "Pasiva en Present Continuous → is/are being + participio" 
+            },
+            { 
+                sentence: "Someone ___ my wallet!", 
+                options: ["has stolen", "has been stolen", "was stolen", "is stolen"],
+                answer: 0, 
+                explanation: "Activa (énfasis en la acción, no en quién) → Present Perfect activo" 
+            },
+            { 
+                sentence: "The packages ___ tomorrow morning.", 
+                options: ["deliver", "will deliver", "will be delivered", "are delivering"],
+                answer: 2, 
+                explanation: "Pasiva en futuro (agente no importante) → will be + participio" 
+            },
+            { 
+                sentence: "They ___ a new shopping mall in our town.", 
+                options: ["build", "are building", "is being built", "have built"],
+                answer: 1, 
+                explanation: "Activa en Present Continuous (sujeto conocido) → are + -ing" 
+            },
+            { 
+                sentence: "The Mona Lisa ___ by Leonardo da Vinci.", 
+                options: ["painted", "was painted", "is painted", "has painted"],
+                answer: 1, 
+                explanation: "Pasiva en Past Simple con 'by + agente' → was/were + participio" 
+            },
+            { 
+                sentence: "I ___ to the party last night.", 
+                options: ["didn't invite", "wasn't invited", "am not invited", "haven't invited"],
+                answer: 1, 
+                explanation: "Pasiva negativa en Past Simple → wasn't/weren't + participio" 
+            },
+            { 
+                sentence: "The children ___ their homework now.", 
+                options: ["do", "are doing", "are being done", "have done"],
+                answer: 1, 
+                explanation: "Activa en Present Continuous (sujeto activo) → are + -ing" 
+            },
+            { 
+                sentence: "This book ___ into 20 languages.", 
+                options: ["translated", "has translated", "has been translated", "is translating"],
+                answer: 2, 
+                explanation: "Pasiva en Present Perfect (resultado presente) → has/have been + participio" 
+            },
+            { 
+                sentence: "The company ___ 50 workers last year.", 
+                options: ["employed", "was employed", "is employed", "has employed"],
+                answer: 0, 
+                explanation: "Activa en Past Simple (la empresa = sujeto) → verbo en pasado" 
+            },
+            { 
+                sentence: "A new hospital ___ in the city center soon.", 
+                options: ["builds", "will build", "will be built", "is building"],
+                answer: 2, 
+                explanation: "Pasiva en futuro (agente no mencionado) → will be + participio" 
+            },
+            { 
+                sentence: "J.K. Rowling ___ the Harry Potter series.", 
+                options: ["created", "was created", "is created", "has created"],
+                answer: 0, 
+                explanation: "Activa (el creador es importante) → Past Simple activo" 
+            },
+            { 
+                sentence: "The windows ___ every week.", 
+                options: ["clean", "are cleaned", "cleaned", "have cleaned"],
+                answer: 1, 
+                explanation: "Pasiva en Present Simple (rutina) → are/is + participio" 
+            },
+            { 
+                sentence: "Someone ___ my bicycle! I can't find it anywhere.", 
+                options: ["has taken", "has been taken", "was taken", "is taken"],
+                answer: 0, 
+                explanation: "Activa en Present Perfect (resultado presente) → has/have + participio" 
+            },
+            { 
+                sentence: "The exam results ___ next Monday.", 
+                options: ["announce", "will announce", "will be announced", "are announcing"],
+                answer: 2, 
+                explanation: "Pasiva en futuro (agente obvio: escuela) → will be + participio" 
+            },
+            { 
+                sentence: "My sister ___ as a doctor at the hospital.", 
+                options: ["works", "is worked", "has worked", "was worked"],
+                answer: 0, 
+                explanation: "Activa en Present Simple (estado/profesión) → verbo presente" 
+            },
+            { 
+                sentence: "The concert ___ because of bad weather.", 
+                options: ["cancelled", "was cancelled", "is cancelled", "has cancelled"],
+                answer: 1, 
+                explanation: "Pasiva en Past Simple (acción pasada) → was/were + participio" 
+            },
+            { 
+                sentence: "They ___ a party for her birthday next week.", 
+                options: ["organize", "will organize", "will be organized", "are organizing"],
+                answer: 1, 
+                explanation: "Activa en futuro (sujeto activo conocido) → will + infinitivo" 
+            },
+            { 
+                sentence: "The Pyramids ___ thousands of years ago.", 
+                options: ["built", "were built", "are built", "have built"],
+                answer: 1, 
+                explanation: "Pasiva en Past Simple (constructores desconocidos) → were + participio" 
+            },
+            { 
+                sentence: "My parents ___ me to learn English.", 
+                options: ["encouraged", "was encouraged", "were encouraged", "have encouraged"],
+                answer: 0, 
+                explanation: "Activa en Past Simple (padres = sujeto) → verbo en pasado" 
+            },
+            { 
+                sentence: "The rooms ___ when we arrived at the hotel.", 
+                options: ["didn't clean", "wasn't cleaned", "weren't cleaned", "haven't cleaned"],
+                answer: 2, 
+                explanation: "Pasiva negativa en Past Simple → weren't + participio" 
+            },
+            { 
+                sentence: "Scientists ___ a new planet recently.", 
+                options: ["discovered", "have discovered", "has been discovered", "were discovered"],
+                answer: 1, 
+                explanation: "Activa en Present Perfect (descubridores = sujeto) → have + participio" 
+            },
+            { 
+                sentence: "The report ___ by the manager tomorrow.", 
+                options: ["checks", "will check", "will be checked", "is checking"],
+                answer: 2, 
+                explanation: "Pasiva en futuro (enfoque en el informe) → will be + participio" 
+            },
+            { 
+                sentence: "My grandmother ___ delicious cakes every Sunday.", 
+                options: ["makes", "is made", "has made", "was made"],
+                answer: 0, 
+                explanation: "Activa en Present Simple (abuela = sujeto) → verbo presente" 
+            },
+            { 
+                sentence: "The message ___ yet. I'm still waiting.", 
+                options: ["didn't send", "hasn't sent", "wasn't sent", "hasn't been sent"],
+                answer: 3, 
+                explanation: "Pasiva negativa en Present Perfect (yet) → hasn't been + participio" 
+            },
+            { 
+                sentence: "The meeting ___ until next week.", 
+                options: ["postponed", "has postponed", "has been postponed", "was postponing"],
+                answer: 2, 
+                explanation: "Pasiva en Present Perfect (resultado presente) → has been + participio" 
+            },
+            { 
+                sentence: "Alexander Graham Bell ___ the telephone.", 
+                options: ["invented", "was invented", "is invented", "has invented"],
+                answer: 0, 
+                explanation: "Activa (el inventor es importante) → Past Simple activo" 
+            }
+        ];
+
+        let answersChecked = false;
+
+        function createExercises() {
+            const container = document.getElementById('exercises');
+            exercises.forEach((ex, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise';
+                div.id = `ex${index}`;
+                
+                let optionsHTML = '';
+                ex.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <label class="option" id="option${index}_${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}" onchange="selectOption(${index}, ${optIndex})">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="exercise-number">Ejercicio ${index + 1}</div>
+                    <div class="sentence">${ex.sentence}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(exerciseIndex, optionIndex) {
+            // Remove selected class from all options in this exercise
+            exercises[exerciseIndex].options.forEach((_, i) => {
+                const optionLabel = document.getElementById(`option${exerciseIndex}_${i}`);
+                optionLabel.classList.remove('selected');
+            });
+            
+            // Add selected class to chosen option
+            const selectedOption = document.getElementById(`option${exerciseIndex}_${optionIndex}`);
+            selectedOption.classList.add('selected');
+        }
+
+        function checkAnswers() {
+            answersChecked = true;
+            let correct = 0;
+            const total = exercises.length;
+
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                const selectedRadio = document.querySelector(`input[name="q${index}"]:checked`);
+                
+                if (selectedRadio) {
+                    const userAnswer = parseInt(selectedRadio.value);
+                    const isCorrect = (userAnswer === ex.answer);
+
+                    // Highlight all options
+                    ex.options.forEach((_, optIndex) => {
+                        const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                        optionLabel.classList.remove('selected');
+                        
+                        if (optIndex === ex.answer) {
+                            optionLabel.classList.add('correct-answer');
+                        } else if (optIndex === userAnswer && !isCorrect) {
+                            optionLabel.classList.add('wrong-answer');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correct++;
+                        exerciseDiv.classList.remove('incorrect');
+                        exerciseDiv.classList.add('correct');
+                        feedbackDiv.className = 'feedback correct show';
+                        feedbackDiv.innerHTML = `✓ ¡Correcto! ${ex.explanation}`;
+                    } else {
+                        exerciseDiv.classList.remove('correct');
+                        exerciseDiv.classList.add('incorrect');
+                        feedbackDiv.className = 'feedback incorrect show';
+                        feedbackDiv.innerHTML = `✗ Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    }
+                } else {
+                    // No answer selected
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    feedbackDiv.innerHTML = `✗ No has seleccionado ninguna opción. Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    
+                    // Highlight correct answer
+                    const correctOption = document.getElementById(`option${index}_${ex.answer}`);
+                    correctOption.classList.add('correct-answer');
+                }
+            });
+
+            updateProgress(correct, total);
+            showScore(correct, total);
+            
+            // Disable all radio buttons after checking
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateProgress(correct, total) {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (correct / total) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${correct}/${total}`;
+        }
+
+        function showScore(correct, total) {
+            const scoreDiv = document.getElementById('score');
+            const percentage = Math.round((correct / total) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = '¡Excelente trabajo!';
+                emoji = '🌟';
+            } else if (percentage >= 75) {
+                message = '¡Muy bien!';
+                emoji = '👏';
+            } else if (percentage >= 60) {
+                message = '¡Buen intento!';
+                emoji = '👍';
+            } else {
+                message = 'Sigue practicando';
+                emoji = '💪';
+            }
+
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 10px;">${emoji}</div>
+                <div>${message}</div>
+                <div class="score-number">${correct}/${total}</div>
+                <div style="margin-top: 10px; color: #666;">${percentage}% correcto</div>
+            `;
+            scoreDiv.classList.add('show');
+        }
+
+        function resetExercises() {
+            answersChecked = false;
+            
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                
+                exerciseDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.classList.remove('show');
+                
+                // Reset all radio buttons and option styles
+                ex.options.forEach((_, optIndex) => {
+                    const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                    optionLabel.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    const radio = document.querySelector(`input[name="q${index}"][value="${optIndex}"]`);
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    }
+                });
+            });
+
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.classList.remove('show');
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0/30';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize exercises on page load
+        createExercises();
+    </script>
+</body>
+</html>

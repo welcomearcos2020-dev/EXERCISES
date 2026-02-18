@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Simple vs Present Continuous - B1 Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .instructions {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .instructions h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .exercise {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .exercise:hover {
+            background: #f5f5f5;
+        }
+
+        .exercise.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .exercise.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .sentence {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option.correct-answer {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.wrong-answer {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0f4ff;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Present Simple vs Present Continuous</h1>
+        <p class="subtitle">Nivel B1 - 30 Ejercicios Interactivos</p>
+
+        <div class="instructions">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Completa cada frase con la forma correcta del verbo entre paréntesis</li>
+                <li>Usa <strong>Present Simple</strong> para acciones habituales, hechos o rutinas</li>
+                <li>Usa <strong>Present Continuous</strong> para acciones en progreso ahora o temporales</li>
+                <li>Haz clic en "Comprobar Respuestas" al terminar</li>
+            </ul>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0/30</div>
+        </div>
+
+        <div id="exercises"></div>
+
+        <div class="button-container">
+            <button onclick="checkAnswers()">✓ Comprobar Respuestas</button>
+            <button class="reset-btn" onclick="resetExercises()">↺ Reiniciar</button>
+        </div>
+
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            { 
+                sentence: "She ___ in a hospital. She's a nurse.", 
+                options: ["work", "works", "is working", "are working"],
+                answer: 1, 
+                explanation: "Rutina/profesión habitual → Present Simple (tercera persona: works)" 
+            },
+            { 
+                sentence: "Listen! The baby ___ in the bedroom.", 
+                options: ["cries", "cry", "is crying", "are crying"],
+                answer: 2, 
+                explanation: "Acción en progreso ahora ('Listen!') → Present Continuous" 
+            },
+            { 
+                sentence: "I usually ___ breakfast at 7 o'clock.", 
+                options: ["am having", "have", "has", "having"],
+                answer: 1, 
+                explanation: "Rutina habitual ('usually') → Present Simple" 
+            },
+            { 
+                sentence: "They ___ TV right now. They're studying.", 
+                options: ["don't watch", "doesn't watch", "aren't watching", "isn't watching"],
+                answer: 2, 
+                explanation: "Acción en progreso ahora ('right now') negativa → Present Continuous" 
+            },
+            { 
+                sentence: "My brother ___ football every Saturday.", 
+                options: ["play", "plays", "is playing", "are playing"],
+                answer: 1, 
+                explanation: "Acción habitual ('every Saturday') → Present Simple (tercera persona: plays)" 
+            },
+            { 
+                sentence: "We ___ English at the moment.", 
+                options: ["learn", "learns", "are learning", "is learning"],
+                answer: 2, 
+                explanation: "Acción temporal ('at the moment') → Present Continuous" 
+            },
+            { 
+                sentence: "Water ___ at 100 degrees Celsius.", 
+                options: ["boil", "boils", "is boiling", "are boiling"],
+                answer: 1, 
+                explanation: "Hecho científico → Present Simple (tercera persona: boils)" 
+            },
+            { 
+                sentence: "Look! It ___ outside.", 
+                options: ["snows", "snow", "is snowing", "are snowing"],
+                answer: 2, 
+                explanation: "Acción en progreso ahora ('Look!') → Present Continuous" 
+            },
+            { 
+                sentence: "She ___ coffee. She prefers tea.", 
+                options: ["doesn't like", "don't like", "isn't liking", "aren't liking"],
+                answer: 0, 
+                explanation: "Estado/preferencia permanente → Present Simple negativo" 
+            },
+            { 
+                sentence: "What ___ now? Can you help me?", 
+                options: ["do you do", "are you doing", "you do", "you doing"],
+                answer: 1, 
+                explanation: "Pregunta sobre acción en progreso ('now') → Present Continuous" 
+            },
+            { 
+                sentence: "The sun ___ in the east.", 
+                options: ["rise", "rises", "is rising", "are rising"],
+                answer: 1, 
+                explanation: "Hecho general/verdad universal → Present Simple" 
+            },
+            { 
+                sentence: "This week I ___ at my grandmother's house.", 
+                options: ["stay", "stays", "am staying", "is staying"],
+                answer: 2, 
+                explanation: "Situación temporal ('this week') → Present Continuous" 
+            },
+            { 
+                sentence: "He always ___ his keys!", 
+                options: ["forget", "forgets", "is forgetting", "are forgetting"],
+                answer: 1, 
+                explanation: "Hábito ('always') → Present Simple" 
+            },
+            { 
+                sentence: "Shh! The children ___.", 
+                options: ["sleep", "sleeps", "are sleeping", "is sleeping"],
+                answer: 2, 
+                explanation: "Acción en progreso ahora ('Shh!') → Present Continuous" 
+            },
+            { 
+                sentence: "My parents ___ in Madrid since 2010.", 
+                options: ["live", "lives", "are living", "is living"],
+                answer: 0, 
+                explanation: "Estado permanente → Present Simple" 
+            },
+            { 
+                sentence: "Why ___ a coat? It's hot today!", 
+                options: ["do you wear", "are you wearing", "you wear", "you wearing"],
+                answer: 1, 
+                explanation: "Pregunta sobre situación actual inusual → Present Continuous" 
+            },
+            { 
+                sentence: "I ___ this exercise. Can you explain?", 
+                options: ["don't understand", "doesn't understand", "am not understanding", "isn't understanding"],
+                answer: 0, 
+                explanation: "Verbo de estado (understand) → Present Simple negativo" 
+            },
+            { 
+                sentence: "She ___ on a new project currently.", 
+                options: ["work", "works", "is working", "are working"],
+                answer: 2, 
+                explanation: "Acción temporal en curso ('currently') → Present Continuous" 
+            },
+            { 
+                sentence: "How often ___ to the gym?", 
+                options: ["do you go", "are you going", "you go", "does you go"],
+                answer: 0, 
+                explanation: "Pregunta sobre frecuencia/hábito → Present Simple" 
+            },
+            { 
+                sentence: "Be quiet! I ___ to concentrate.", 
+                options: ["try", "tries", "am trying", "is trying"],
+                answer: 2, 
+                explanation: "Acción en progreso ahora → Present Continuous" 
+            },
+            { 
+                sentence: "Cats ___ water.", 
+                options: ["hate", "hates", "are hating", "is hating"],
+                answer: 0, 
+                explanation: "Hecho general/característica → Present Simple" 
+            },
+            { 
+                sentence: "These days, more people ___ electric cars.", 
+                options: ["use", "uses", "are using", "is using"],
+                answer: 2, 
+                explanation: "Tendencia temporal actual ('these days') → Present Continuous" 
+            },
+            { 
+                sentence: "The train ___ at 9:30 every morning.", 
+                options: ["leave", "leaves", "is leaving", "are leaving"],
+                answer: 1, 
+                explanation: "Horario fijo → Present Simple" 
+            },
+            { 
+                sentence: "I can't talk now. I ___ a shower.", 
+                options: ["have", "has", "am having", "is having"],
+                answer: 2, 
+                explanation: "Acción en progreso ahora → Present Continuous" 
+            },
+            { 
+                sentence: "___ French?", 
+                options: ["Do your sister speak", "Does your sister speak", "Is your sister speaking", "Are your sister speaking"],
+                answer: 1, 
+                explanation: "Pregunta sobre habilidad permanente → Present Simple (tercera persona: does)" 
+            },
+            { 
+                sentence: "You ___ about everything!", 
+                options: ["always complain", "are always complaining", "complains always", "is always complaining"],
+                answer: 1, 
+                explanation: "'Always' con acción repetitiva molesta → Present Continuous" 
+            },
+            { 
+                sentence: "The Earth ___ around the Sun.", 
+                options: ["go", "goes", "is going", "are going"],
+                answer: 1, 
+                explanation: "Hecho científico → Present Simple" 
+            },
+            { 
+                sentence: "I ___ about changing my job these days.", 
+                options: ["think", "thinks", "am thinking", "is thinking"],
+                answer: 2, 
+                explanation: "Consideración temporal ('these days') → Present Continuous" 
+            },
+            { 
+                sentence: "She ___ meat. She's vegetarian.", 
+                options: ["doesn't eat", "don't eat", "isn't eating", "aren't eating"],
+                answer: 0, 
+                explanation: "Hábito permanente negativo → Present Simple" 
+            },
+            { 
+                sentence: "Where ___ ? I can't see them.", 
+                options: ["do they sit", "does they sit", "are they sitting", "is they sitting"],
+                answer: 2, 
+                explanation: "Pregunta sobre ubicación actual → Present Continuous" 
+            }
+        ];
+
+        let answersChecked = false;
+
+        function createExercises() {
+            const container = document.getElementById('exercises');
+            exercises.forEach((ex, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise';
+                div.id = `ex${index}`;
+                
+                let optionsHTML = '';
+                ex.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <label class="option" id="option${index}_${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}" onchange="selectOption(${index}, ${optIndex})">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="exercise-number">Ejercicio ${index + 1}</div>
+                    <div class="sentence">${ex.sentence}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(exerciseIndex, optionIndex) {
+            // Remove selected class from all options in this exercise
+            exercises[exerciseIndex].options.forEach((_, i) => {
+                const optionLabel = document.getElementById(`option${exerciseIndex}_${i}`);
+                optionLabel.classList.remove('selected');
+            });
+            
+            // Add selected class to chosen option
+            const selectedOption = document.getElementById(`option${exerciseIndex}_${optionIndex}`);
+            selectedOption.classList.add('selected');
+        }
+
+        function normalizeAnswer(answer) {
+            return answer.toLowerCase().trim().replace(/\s+/g, ' ');
+        }
+
+        function checkAnswers() {
+            answersChecked = true;
+            let correct = 0;
+            const total = exercises.length;
+
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                const selectedRadio = document.querySelector(`input[name="q${index}"]:checked`);
+                
+                if (selectedRadio) {
+                    const userAnswer = parseInt(selectedRadio.value);
+                    const isCorrect = (userAnswer === ex.answer);
+
+                    // Highlight all options
+                    ex.options.forEach((_, optIndex) => {
+                        const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                        optionLabel.classList.remove('selected');
+                        
+                        if (optIndex === ex.answer) {
+                            optionLabel.classList.add('correct-answer');
+                        } else if (optIndex === userAnswer && !isCorrect) {
+                            optionLabel.classList.add('wrong-answer');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correct++;
+                        exerciseDiv.classList.remove('incorrect');
+                        exerciseDiv.classList.add('correct');
+                        feedbackDiv.className = 'feedback correct show';
+                        feedbackDiv.innerHTML = `✓ ¡Correcto! ${ex.explanation}`;
+                    } else {
+                        exerciseDiv.classList.remove('correct');
+                        exerciseDiv.classList.add('incorrect');
+                        feedbackDiv.className = 'feedback incorrect show';
+                        feedbackDiv.innerHTML = `✗ Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    }
+                } else {
+                    // No answer selected
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    feedbackDiv.innerHTML = `✗ No has seleccionado ninguna opción. Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    
+                    // Highlight correct answer
+                    const correctOption = document.getElementById(`option${index}_${ex.answer}`);
+                    correctOption.classList.add('correct-answer');
+                }
+            });
+
+            updateProgress(correct, total);
+            showScore(correct, total);
+            
+            // Disable all radio buttons after checking
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateProgress(correct, total) {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (correct / total) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${correct}/${total}`;
+        }
+
+        function showScore(correct, total) {
+            const scoreDiv = document.getElementById('score');
+            const percentage = Math.round((correct / total) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = '¡Excelente trabajo!';
+                emoji = '🌟';
+            } else if (percentage >= 75) {
+                message = '¡Muy bien!';
+                emoji = '👏';
+            } else if (percentage >= 60) {
+                message = '¡Buen intento!';
+                emoji = '👍';
+            } else {
+                message = 'Sigue practicando';
+                emoji = '💪';
+            }
+
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 10px;">${emoji}</div>
+                <div>${message}</div>
+                <div class="score-number">${correct}/${total}</div>
+                <div style="margin-top: 10px; color: #666;">${percentage}% correcto</div>
+            `;
+            scoreDiv.classList.add('show');
+        }
+
+        function resetExercises() {
+            answersChecked = false;
+            
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                
+                exerciseDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.classList.remove('show');
+                
+                // Reset all radio buttons and option styles
+                ex.options.forEach((_, optIndex) => {
+                    const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                    optionLabel.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    const radio = document.querySelector(`input[name="q${index}"][value="${optIndex}"]`);
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    }
+                });
+            });
+
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.classList.remove('show');
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0/30';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize exercises on page load
+        createExercises();
+    </script>
+</body>
+</html>

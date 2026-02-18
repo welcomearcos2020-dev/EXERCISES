@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inversion - C1 Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2e3192 0%, #1bffff 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #2e3192;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #2e3192 0%, #1bffff 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .instructions {
+            background: #e6f0ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #2e3192;
+        }
+
+        .instructions h3 {
+            color: #2e3192;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .grammar-guide {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffa940;
+        }
+
+        .grammar-guide h4 {
+            color: #2e3192;
+            margin-bottom: 10px;
+        }
+
+        .inversion-type {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .inversion-type strong {
+            color: #2e3192;
+        }
+
+        .example {
+            font-style: italic;
+            color: #666;
+            margin-left: 10px;
+            font-size: 0.85em;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #2e3192 0%, #1bffff 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .exercise {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .exercise:hover {
+            background: #f5f5f5;
+        }
+
+        .exercise.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .exercise.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #2e3192;
+            margin-bottom: 10px;
+        }
+
+        .sentence {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            border-color: #2e3192;
+            background: #e6f0ff;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option.selected {
+            border-color: #2e3192;
+            background: #e6f0ff;
+        }
+
+        .option.correct-answer {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.wrong-answer {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #2e3192 0%, #1bffff 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(46, 49, 146, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            padding: 20px;
+            background: #e6f0ff;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 2em;
+            color: #2e3192;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Inversion</h1>
+        <p class="subtitle"><span class="level-badge">Nivel C1</span></p>
+        <p class="subtitle">30 Ejercicios Avanzados de Inversión</p>
+
+        <div class="grammar-guide">
+            <h4>📚 Guía de Inversión:</h4>
+            <div class="inversion-type">
+                <strong>Adverbios negativos al inicio:</strong> Never, Rarely, Seldom, Hardly, Scarcely, No sooner, Not only
+                <div class="example">Never have I seen such beauty.</div>
+            </div>
+            <div class="inversion-type">
+                <strong>Only + expresión de tiempo/lugar:</strong> Only then, Only after, Only when
+                <div class="example">Only then did I understand.</div>
+            </div>
+            <div class="inversion-type">
+                <strong>So/Such + adjetivo:</strong> Para énfasis
+                <div class="example">So beautiful was the view that I cried.</div>
+            </div>
+            <div class="inversion-type">
+                <strong>Condicionales sin if:</strong> Had, Were, Should
+                <div class="example">Had I known, I would have come.</div>
+            </div>
+            <div class="inversion-type">
+                <strong>Little:</strong> Con sentido negativo
+                <div class="example">Little did she know what awaited her.</div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Estos ejercicios requieren inversión del orden sujeto-verbo</li>
+                <li>La inversión se usa para <strong>énfasis formal</strong> o <strong>estilo literario</strong></li>
+                <li>Después de adverbios negativos al inicio: auxiliar + sujeto + verbo</li>
+                <li>Presta atención al tiempo verbal para usar el auxiliar correcto</li>
+                <li>Este es contenido de <strong>nivel C1</strong> - ¡es difícil pero lo conseguirás!</li>
+                <li>Haz clic en "Comprobar Respuestas" al terminar</li>
+            </ul>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0/30</div>
+        </div>
+
+        <div id="exercises"></div>
+
+        <div class="button-container">
+            <button onclick="checkAnswers()">✓ Comprobar Respuestas</button>
+            <button class="reset-btn" onclick="resetExercises()">↺ Reiniciar</button>
+        </div>
+
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            { 
+                sentence: "Never ___ such a beautiful sunset before.", 
+                options: ["I have seen", "have I seen", "I saw", "did I saw"],
+                answer: 1, 
+                explanation: "Never al inicio → inversión con Present Perfect: Never + have/has + sujeto + participio" 
+            },
+            { 
+                sentence: "Rarely ___ to bed before midnight.", 
+                options: ["she goes", "goes she", "does she go", "she does go"],
+                answer: 2, 
+                explanation: "Rarely al inicio → inversión con Present Simple: Rarely + does/do + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "Not only ___ the race, but he also broke the world record.", 
+                options: ["he won", "won he", "did he win", "he did win"],
+                answer: 2, 
+                explanation: "Not only al inicio → inversión: Not only + did/does + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "Only after the war ___ how much damage had been done.", 
+                options: ["they realized", "realized they", "did they realize", "they did realize"],
+                answer: 2, 
+                explanation: "'Only after' al inicio → inversión: did + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "Hardly ___ the door when the phone rang.", 
+                options: ["I had opened", "had I opened", "I opened", "did I open"],
+                answer: 1, 
+                explanation: "Hardly al inicio → inversión con Past Perfect: Hardly + had + sujeto + participio" 
+            },
+            { 
+                sentence: "___ I known the truth, I would have acted differently.", 
+                options: ["If", "Had", "If had", "Have"],
+                answer: 1, 
+                explanation: "Condicional tipo 3 sin 'if' → Had + sujeto + participio (= If I had known)" 
+            },
+            { 
+                sentence: "Seldom ___ such dedication in a student.", 
+                options: ["I have witnessed", "have I witnessed", "I witnessed", "did I witness"],
+                answer: 1, 
+                explanation: "Seldom al inicio → inversión con Present Perfect: have + sujeto + participio" 
+            },
+            { 
+                sentence: "No sooner ___ than it started to rain.", 
+                options: ["we had arrived", "had we arrived", "we arrived", "did we arrive"],
+                answer: 1, 
+                explanation: "No sooner al inicio → inversión con Past Perfect: had + sujeto + participio" 
+            },
+            { 
+                sentence: "So tired ___ that she fell asleep immediately.", 
+                options: ["she was", "was she", "she is", "is she"],
+                answer: 1, 
+                explanation: "So + adjetivo al inicio → inversión: So tired + was/is + sujeto" 
+            },
+            { 
+                sentence: "Little ___ that this decision would change her life.", 
+                options: ["she knew", "knew she", "did she know", "she did know"],
+                answer: 2, 
+                explanation: "Little (negativo) al inicio → inversión: Little + did + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "Under no circumstances ___ your password to anyone.", 
+                options: ["you should reveal", "should you reveal", "you reveal", "reveal you"],
+                answer: 1, 
+                explanation: "Expresión negativa al inicio → inversión: should + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "Not until yesterday ___ the full extent of the problem.", 
+                options: ["I understood", "understood I", "did I understand", "I did understand"],
+                answer: 2, 
+                explanation: "'Not until' al inicio → inversión: did + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "___ it not for your help, I would have failed.", 
+                options: ["If", "Were", "Had", "Should"],
+                answer: 1, 
+                explanation: "Condicional tipo 2 sin 'if' → Were it not (= If it were not)" 
+            },
+            { 
+                sentence: "Scarcely ___ when the lights went out.", 
+                options: ["he had arrived", "had he arrived", "he arrived", "did he arrive"],
+                answer: 1, 
+                explanation: "Scarcely al inicio → inversión con Past Perfect: had + sujeto + participio" 
+            },
+            { 
+                sentence: "Only then ___ what she meant.", 
+                options: ["I realized", "realized I", "did I realize", "I did realize"],
+                answer: 2, 
+                explanation: "'Only then' al inicio → inversión: did + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "Such ___ the force of the explosion that windows broke kilometers away.", 
+                options: ["it was", "was", "was it", "it is"],
+                answer: 1, 
+                explanation: "Such al inicio → inversión: Such + was + sujeto" 
+            },
+            { 
+                sentence: "At no time ___ about the consequences.", 
+                options: ["I thought", "thought I", "did I think", "I did think"],
+                answer: 2, 
+                explanation: "Expresión negativa al inicio → inversión: did + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "___ you need any help, please call me.", 
+                options: ["If", "Should", "Would", "Had"],
+                answer: 1, 
+                explanation: "Condicional tipo 1 formal sin 'if' → Should + sujeto (= If you should need)" 
+            },
+            { 
+                sentence: "Never before ___ such a talented musician.", 
+                options: ["I have heard", "have I heard", "I heard", "did I hear"],
+                answer: 1, 
+                explanation: "'Never before' al inicio → inversión con Present Perfect: have + sujeto + participio" 
+            },
+            { 
+                sentence: "Not a word ___ during the entire ceremony.", 
+                options: ["he spoke", "spoke he", "did he speak", "he did speak"],
+                answer: 2, 
+                explanation: "Expresión negativa al inicio → inversión: did + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "Only by working together ___ solve this problem.", 
+                options: ["we can", "can we", "we could", "could we"],
+                answer: 1, 
+                explanation: "'Only by' al inicio → inversión: can/could + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "So quickly ___ that nobody noticed.", 
+                options: ["it happened", "happened it", "did it happen", "it did happen"],
+                answer: 2, 
+                explanation: "'So + adverbio' al inicio → inversión: did + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "In no way ___ responsible for this mistake.", 
+                options: ["I am", "am I", "I was", "was I"],
+                answer: 1, 
+                explanation: "Expresión negativa al inicio → inversión: am/is/are + sujeto" 
+            },
+            { 
+                sentence: "Nowhere ___ such hospitality.", 
+                options: ["I have found", "have I found", "I found", "did I find"],
+                answer: 1, 
+                explanation: "Nowhere al inicio → inversión con Present Perfect: have + sujeto + participio" 
+            },
+            { 
+                sentence: "Only when the sun rose ___ the true extent of the damage.", 
+                options: ["they saw", "saw they", "did they see", "they did see"],
+                answer: 2, 
+                explanation: "'Only when' al inicio → inversión: did + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "___ I in your position, I would accept the offer.", 
+                options: ["If", "Were", "Was", "Had"],
+                answer: 1, 
+                explanation: "Condicional tipo 2 sin 'if' → Were + sujeto (= If I were)" 
+            },
+            { 
+                sentence: "Not once ___ about giving up.", 
+                options: ["she thought", "thought she", "did she think", "she did think"],
+                answer: 2, 
+                explanation: "'Not once' al inicio → inversión: did + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "Little ___ how important that meeting would be.", 
+                options: ["I realized", "realized I", "did I realize", "I did realize"],
+                answer: 2, 
+                explanation: "Little (negativo) al inicio → inversión: did + sujeto + infinitivo" 
+            },
+            { 
+                sentence: "So impressive ___ the performance that everyone stood up.", 
+                options: ["it was", "was it", "is it", "it is"],
+                answer: 1, 
+                explanation: "'So + adjetivo' al inicio → inversión: was/is + sujeto" 
+            },
+            { 
+                sentence: "Not only ___ intelligent, but also incredibly hardworking.", 
+                options: ["she is", "is she", "she was", "was she"],
+                answer: 1, 
+                explanation: "'Not only' al inicio → inversión: is/are/was/were + sujeto" 
+            }
+        ];
+
+        let answersChecked = false;
+
+        function createExercises() {
+            const container = document.getElementById('exercises');
+            exercises.forEach((ex, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise';
+                div.id = `ex${index}`;
+                
+                let optionsHTML = '';
+                ex.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <label class="option" id="option${index}_${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}" onchange="selectOption(${index}, ${optIndex})">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="exercise-number">Ejercicio ${index + 1}</div>
+                    <div class="sentence">${ex.sentence}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(exerciseIndex, optionIndex) {
+            // Remove selected class from all options in this exercise
+            exercises[exerciseIndex].options.forEach((_, i) => {
+                const optionLabel = document.getElementById(`option${exerciseIndex}_${i}`);
+                optionLabel.classList.remove('selected');
+            });
+            
+            // Add selected class to chosen option
+            const selectedOption = document.getElementById(`option${exerciseIndex}_${optionIndex}`);
+            selectedOption.classList.add('selected');
+        }
+
+        function checkAnswers() {
+            answersChecked = true;
+            let correct = 0;
+            const total = exercises.length;
+
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                const selectedRadio = document.querySelector(`input[name="q${index}"]:checked`);
+                
+                if (selectedRadio) {
+                    const userAnswer = parseInt(selectedRadio.value);
+                    const isCorrect = (userAnswer === ex.answer);
+
+                    // Highlight all options
+                    ex.options.forEach((_, optIndex) => {
+                        const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                        optionLabel.classList.remove('selected');
+                        
+                        if (optIndex === ex.answer) {
+                            optionLabel.classList.add('correct-answer');
+                        } else if (optIndex === userAnswer && !isCorrect) {
+                            optionLabel.classList.add('wrong-answer');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correct++;
+                        exerciseDiv.classList.remove('incorrect');
+                        exerciseDiv.classList.add('correct');
+                        feedbackDiv.className = 'feedback correct show';
+                        feedbackDiv.innerHTML = `✓ ¡Correcto! ${ex.explanation}`;
+                    } else {
+                        exerciseDiv.classList.remove('correct');
+                        exerciseDiv.classList.add('incorrect');
+                        feedbackDiv.className = 'feedback incorrect show';
+                        feedbackDiv.innerHTML = `✗ Respuesta correcta: <strong>${ex.options[ex.answer]}</strong><br>${ex.explanation}`;
+                    }
+                } else {
+                    // No answer selected
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    feedbackDiv.innerHTML = `✗ No has seleccionado ninguna opción. Respuesta correcta: <strong>${ex.options[ex.answer]}</strong><br>${ex.explanation}`;
+                    
+                    // Highlight correct answer
+                    const correctOption = document.getElementById(`option${index}_${ex.answer}`);
+                    correctOption.classList.add('correct-answer');
+                }
+            });
+
+            updateProgress(correct, total);
+            showScore(correct, total);
+            
+            // Disable all radio buttons after checking
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateProgress(correct, total) {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (correct / total) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${correct}/${total}`;
+        }
+
+        function showScore(correct, total) {
+            const scoreDiv = document.getElementById('score');
+            const percentage = Math.round((correct / total) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = '¡Nivel C1 dominado!';
+                emoji = '🏆';
+            } else if (percentage >= 75) {
+                message = '¡Excelente para C1!';
+                emoji = '🌟';
+            } else if (percentage >= 60) {
+                message = '¡Buen trabajo en C1!';
+                emoji = '👏';
+            } else {
+                message = 'C1 es difícil - ¡sigue practicando!';
+                emoji = '💪';
+            }
+
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 10px;">${emoji}</div>
+                <div>${message}</div>
+                <div class="score-number">${correct}/${total}</div>
+                <div style="margin-top: 10px; color: #666;">${percentage}% correcto</div>
+            `;
+            scoreDiv.classList.add('show');
+        }
+
+        function resetExercises() {
+            answersChecked = false;
+            
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                
+                exerciseDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.classList.remove('show');
+                
+                // Reset all radio buttons and option styles
+                ex.options.forEach((_, optIndex) => {
+                    const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                    optionLabel.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    const radio = document.querySelector(`input[name="q${index}"][value="${optIndex}"]`);
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    }
+                });
+            });
+
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.classList.remove('show');
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0/30';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize exercises on page load
+        createExercises();
+    </script>
+</body>
+</html>

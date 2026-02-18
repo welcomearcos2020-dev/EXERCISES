@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditionals Mix - B1/B2 Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #5ec9c0;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .instructions {
+            background: #e8f9f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #5ec9c0;
+        }
+
+        .instructions h3 {
+            color: #5ec9c0;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .grammar-guide {
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #fed6e3;
+        }
+
+        .grammar-guide h4 {
+            color: #5ec9c0;
+            margin-bottom: 10px;
+        }
+
+        .conditional-type {
+            margin: 10px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .conditional-type strong {
+            color: #5ec9c0;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #a8edea 0%, #fed6e3 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .exercise {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .exercise:hover {
+            background: #f5f5f5;
+        }
+
+        .exercise.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .exercise.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #5ec9c0;
+            margin-bottom: 10px;
+        }
+
+        .sentence {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            border-color: #5ec9c0;
+            background: #e8f9f7;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option.selected {
+            border-color: #5ec9c0;
+            background: #e8f9f7;
+        }
+
+        .option.correct-answer {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.wrong-answer {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(94, 201, 192, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f9f7;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 2em;
+            color: #5ec9c0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Conditionals Mix</h1>
+        <p class="subtitle">Nivel B1/B2 - 30 Ejercicios de Condicionales</p>
+
+        <div class="grammar-guide">
+            <h4>📚 Guía de Condicionales:</h4>
+            <div class="conditional-type">
+                <strong>ZERO Conditional:</strong> If + present simple, present simple (hechos/verdades generales)
+            </div>
+            <div class="conditional-type">
+                <strong>FIRST Conditional:</strong> If + present simple, will + infinitive (situaciones reales/probables en el futuro)
+            </div>
+            <div class="conditional-type">
+                <strong>SECOND Conditional:</strong> If + past simple, would + infinitive (situaciones hipotéticas/improbables en presente/futuro)
+            </div>
+            <div class="conditional-type">
+                <strong>THIRD Conditional:</strong> If + past perfect, would have + participio (situaciones hipotéticas en el pasado)
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Identifica si la situación es: real, hipotética presente, o hipotética pasada</li>
+                <li>Los condicionales Zero y First hablan de situaciones reales o posibles</li>
+                <li>El Second Conditional es para situaciones imaginarias o improbables</li>
+                <li>El Third Conditional es para arrepentimientos o situaciones pasadas que no ocurrieron</li>
+                <li>Haz clic en "Comprobar Respuestas" al terminar</li>
+            </ul>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0/30</div>
+        </div>
+
+        <div id="exercises"></div>
+
+        <div class="button-container">
+            <button onclick="checkAnswers()">✓ Comprobar Respuestas</button>
+            <button class="reset-btn" onclick="resetExercises()">↺ Reiniciar</button>
+        </div>
+
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            { 
+                sentence: "If you ___ ice, it ___.", 
+                options: ["heat / melts", "heat / will melt", "heated / would melt", "had heated / would have melted"],
+                answer: 0, 
+                explanation: "Hecho científico/verdad general → Zero Conditional" 
+            },
+            { 
+                sentence: "If it ___ tomorrow, we ___ at home.", 
+                options: ["rains / stay", "rains / will stay", "rained / would stay", "had rained / would have stayed"],
+                answer: 1, 
+                explanation: "Situación futura posible/real → First Conditional" 
+            },
+            { 
+                sentence: "If I ___ a million euros, I ___ a big house.", 
+                options: ["have / buy", "have / will buy", "had / would buy", "had had / would have bought"],
+                answer: 2, 
+                explanation: "Situación hipotética/improbable presente → Second Conditional" 
+            },
+            { 
+                sentence: "If she ___ harder, she ___ the exam.", 
+                options: ["studies / passes", "studies / will pass", "studied / would pass", "had studied / would have passed"],
+                answer: 3, 
+                explanation: "Situación pasada que no ocurrió (arrepentimiento) → Third Conditional" 
+            },
+            { 
+                sentence: "If you ___ water to 100°C, it ___.", 
+                options: ["heat / boils", "heat / will boil", "heated / would boil", "had heated / would have boiled"],
+                answer: 0, 
+                explanation: "Hecho científico/siempre verdad → Zero Conditional" 
+            },
+            { 
+                sentence: "If I ___ you, I ___ to the doctor.", 
+                options: ["am / go", "am / will go", "were / would go", "had been / would have gone"],
+                answer: 2, 
+                explanation: "Consejo hipotético ('If I were you') → Second Conditional" 
+            },
+            { 
+                sentence: "If we ___ early, we ___ the bus.", 
+                options: ["leave / catch", "leave / will catch", "left / would catch", "had left / would have caught"],
+                answer: 1, 
+                explanation: "Plan futuro posible → First Conditional" 
+            },
+            { 
+                sentence: "If he ___ the truth, they ___ him.", 
+                options: ["tells / forgive", "tells / will forgive", "told / would forgive", "had told / would have forgiven"],
+                answer: 3, 
+                explanation: "Situación pasada hipotética que no ocurrió → Third Conditional" 
+            },
+            { 
+                sentence: "If you ___ tired, you ___ go to bed early.", 
+                options: ["are / should", "are / will", "were / would", "had been / would have"],
+                answer: 0, 
+                explanation: "Consejo general/siempre aplicable → Zero Conditional" 
+            },
+            { 
+                sentence: "If I ___ time tomorrow, I ___ you.", 
+                options: ["have / help", "have / will help", "had / would help", "had had / would have helped"],
+                answer: 1, 
+                explanation: "Promesa/oferta futura real → First Conditional" 
+            },
+            { 
+                sentence: "If I ___ fly, I ___ to Japan right now.", 
+                options: ["can / go", "can / will go", "could / would go", "could have / would have gone"],
+                answer: 2, 
+                explanation: "Situación imposible/fantasía presente → Second Conditional" 
+            },
+            { 
+                sentence: "If they ___ the train, they ___ late.", 
+                options: ["miss / arrive", "miss / will arrive", "missed / would arrive", "had missed / would have arrived"],
+                answer: 3, 
+                explanation: "Resultado de situación pasada que no ocurrió → Third Conditional" 
+            },
+            { 
+                sentence: "If you ___ sugar in water, it ___.", 
+                options: ["put / dissolves", "put / will dissolve", "put / would dissolve", "had put / would have dissolved"],
+                answer: 0, 
+                explanation: "Hecho general/siempre cierto → Zero Conditional" 
+            },
+            { 
+                sentence: "If she ___ the job, she ___ very happy.", 
+                options: ["gets / is", "gets / will be", "got / would be", "had got / would have been"],
+                answer: 1, 
+                explanation: "Situación futura posible → First Conditional" 
+            },
+            { 
+                sentence: "If I ___ rich, I ___ around the world.", 
+                options: ["am / travel", "am / will travel", "were / would travel", "had been / would have traveled"],
+                answer: 2, 
+                explanation: "Situación hipotética presente (no soy rico) → Second Conditional" 
+            },
+            { 
+                sentence: "If you ___ me earlier, I ___ you.", 
+                options: ["call / help", "call / will help", "called / would help", "had called / would have helped"],
+                answer: 3, 
+                explanation: "Situación pasada que no ocurrió → Third Conditional" 
+            },
+            { 
+                sentence: "If you ___ exercise regularly, you ___ healthier.", 
+                options: ["do / feel", "do / will feel", "did / would feel", "had done / would have felt"],
+                answer: 0, 
+                explanation: "Verdad general sobre salud → Zero Conditional" 
+            },
+            { 
+                sentence: "If he ___ harder, he ___ the promotion next month.", 
+                options: ["works / gets", "works / will get", "worked / would get", "had worked / would have got"],
+                answer: 1, 
+                explanation: "Condición para resultado futuro posible → First Conditional" 
+            },
+            { 
+                sentence: "If we ___ wings, we ___ like birds.", 
+                options: ["have / fly", "have / will fly", "had / would fly", "had had / would have flown"],
+                answer: 2, 
+                explanation: "Situación imposible/imaginaria → Second Conditional" 
+            },
+            { 
+                sentence: "If I ___ about the party, I ___.", 
+                options: ["know / come", "know / will come", "knew / would come", "had known / would have come"],
+                answer: 3, 
+                explanation: "Situación pasada (no sabía, por eso no fui) → Third Conditional" 
+            },
+            { 
+                sentence: "If the temperature ___ below 0°C, water ___.", 
+                options: ["drops / freezes", "drops / will freeze", "dropped / would freeze", "had dropped / would have frozen"],
+                answer: 0, 
+                explanation: "Hecho científico → Zero Conditional" 
+            },
+            { 
+                sentence: "If you ___ me the answer, I ___ very grateful.", 
+                options: ["tell / am", "tell / will be", "told / would be", "had told / would have been"],
+                answer: 1, 
+                explanation: "Petición con resultado futuro → First Conditional" 
+            },
+            { 
+                sentence: "If I ___ the President, I ___ taxes.", 
+                options: ["am / reduce", "am / will reduce", "were / would reduce", "had been / would have reduced"],
+                answer: 2, 
+                explanation: "Situación hipotética (no soy presidente) → Second Conditional" 
+            },
+            { 
+                sentence: "If they ___ the instructions, they ___ the mistake.", 
+                options: ["follow / avoid", "follow / will avoid", "followed / would avoid", "had followed / would have avoided"],
+                answer: 3, 
+                explanation: "Situación pasada con resultado que no ocurrió → Third Conditional" 
+            },
+            { 
+                sentence: "If you ___ too much coffee, you ___ sleep well.", 
+                options: ["drink / don't", "drink / won't", "drank / wouldn't", "had drunk / wouldn't have"],
+                answer: 0, 
+                explanation: "Consejo general/causa-efecto habitual → Zero Conditional" 
+            },
+            { 
+                sentence: "If the weather ___ nice this weekend, we ___ to the beach.", 
+                options: ["is / go", "is / will go", "were / would go", "had been / would have gone"],
+                answer: 1, 
+                explanation: "Plan dependiendo de condición futura posible → First Conditional" 
+            },
+            { 
+                sentence: "If I ___ speak perfect English, I ___ apply for that job.", 
+                options: ["can / apply", "can / will apply", "could / would apply", "could have / would have applied"],
+                answer: 2, 
+                explanation: "Situación hipotética presente (no hablo perfecto inglés) → Second Conditional" 
+            },
+            { 
+                sentence: "If she ___ my advice, she ___ in trouble.", 
+                options: ["takes / doesn't get", "takes / won't get", "took / wouldn't get", "had taken / wouldn't have got"],
+                answer: 3, 
+                explanation: "Arrepentimiento sobre situación pasada → Third Conditional" 
+            },
+            { 
+                sentence: "If plants ___ water, they ___.", 
+                options: ["don't get / die", "don't get / will die", "didn't get / would die", "hadn't got / would have died"],
+                answer: 0, 
+                explanation: "Hecho biológico general → Zero Conditional" 
+            },
+            { 
+                sentence: "If you ___ that button, the machine ___ working.", 
+                options: ["press / stops", "press / will stop", "pressed / would stop", "had pressed / would have stopped"],
+                answer: 1, 
+                explanation: "Instrucción con resultado futuro → First Conditional" 
+            }
+        ];
+
+        let answersChecked = false;
+
+        function createExercises() {
+            const container = document.getElementById('exercises');
+            exercises.forEach((ex, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise';
+                div.id = `ex${index}`;
+                
+                let optionsHTML = '';
+                ex.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <label class="option" id="option${index}_${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}" onchange="selectOption(${index}, ${optIndex})">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="exercise-number">Ejercicio ${index + 1}</div>
+                    <div class="sentence">${ex.sentence}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(exerciseIndex, optionIndex) {
+            // Remove selected class from all options in this exercise
+            exercises[exerciseIndex].options.forEach((_, i) => {
+                const optionLabel = document.getElementById(`option${exerciseIndex}_${i}`);
+                optionLabel.classList.remove('selected');
+            });
+            
+            // Add selected class to chosen option
+            const selectedOption = document.getElementById(`option${exerciseIndex}_${optionIndex}`);
+            selectedOption.classList.add('selected');
+        }
+
+        function checkAnswers() {
+            answersChecked = true;
+            let correct = 0;
+            const total = exercises.length;
+
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                const selectedRadio = document.querySelector(`input[name="q${index}"]:checked`);
+                
+                if (selectedRadio) {
+                    const userAnswer = parseInt(selectedRadio.value);
+                    const isCorrect = (userAnswer === ex.answer);
+
+                    // Highlight all options
+                    ex.options.forEach((_, optIndex) => {
+                        const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                        optionLabel.classList.remove('selected');
+                        
+                        if (optIndex === ex.answer) {
+                            optionLabel.classList.add('correct-answer');
+                        } else if (optIndex === userAnswer && !isCorrect) {
+                            optionLabel.classList.add('wrong-answer');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correct++;
+                        exerciseDiv.classList.remove('incorrect');
+                        exerciseDiv.classList.add('correct');
+                        feedbackDiv.className = 'feedback correct show';
+                        feedbackDiv.innerHTML = `✓ ¡Correcto! ${ex.explanation}`;
+                    } else {
+                        exerciseDiv.classList.remove('correct');
+                        exerciseDiv.classList.add('incorrect');
+                        feedbackDiv.className = 'feedback incorrect show';
+                        feedbackDiv.innerHTML = `✗ Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    }
+                } else {
+                    // No answer selected
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    feedbackDiv.innerHTML = `✗ No has seleccionado ninguna opción. Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    
+                    // Highlight correct answer
+                    const correctOption = document.getElementById(`option${index}_${ex.answer}`);
+                    correctOption.classList.add('correct-answer');
+                }
+            });
+
+            updateProgress(correct, total);
+            showScore(correct, total);
+            
+            // Disable all radio buttons after checking
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateProgress(correct, total) {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (correct / total) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${correct}/${total}`;
+        }
+
+        function showScore(correct, total) {
+            const scoreDiv = document.getElementById('score');
+            const percentage = Math.round((correct / total) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = '¡Excelente trabajo!';
+                emoji = '🌟';
+            } else if (percentage >= 75) {
+                message = '¡Muy bien!';
+                emoji = '👏';
+            } else if (percentage >= 60) {
+                message = '¡Buen intento!';
+                emoji = '👍';
+            } else {
+                message = 'Sigue practicando';
+                emoji = '💪';
+            }
+
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 10px;">${emoji}</div>
+                <div>${message}</div>
+                <div class="score-number">${correct}/${total}</div>
+                <div style="margin-top: 10px; color: #666;">${percentage}% correcto</div>
+            `;
+            scoreDiv.classList.add('show');
+        }
+
+        function resetExercises() {
+            answersChecked = false;
+            
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                
+                exerciseDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.classList.remove('show');
+                
+                // Reset all radio buttons and option styles
+                ex.options.forEach((_, optIndex) => {
+                    const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                    optionLabel.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    const radio = document.querySelector(`input[name="q${index}"][value="${optIndex}"]`);
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    }
+                });
+            });
+
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.classList.remove('show');
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0/30';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize exercises on page load
+        createExercises();
+    </script>
+</body>
+</html>

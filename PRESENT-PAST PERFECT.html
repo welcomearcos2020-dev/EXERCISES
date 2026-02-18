@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Perfect & Past Perfect Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: #f0f0f0;
+            height: 8px;
+            margin: 20px 30px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-container {
+            padding: 30px;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 0.9em;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1em;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .button-container {
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-check:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-reset {
+            background: #6c757d;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .btn-reset:hover {
+            background: #5a6268;
+        }
+
+        .results {
+            padding: 30px;
+            text-align: center;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .score-message {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct-feedback {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .feedback.incorrect-feedback {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .question-text {
+                font-size: 1em;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Present Perfect & Past Perfect Practice</h1>
+            <p>Complete 20 questions using yet, already, since, for, and just</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div id="questionsContainer" class="question-container"></div>
+
+        <div class="button-container">
+            <button class="btn btn-check" id="checkBtn" onclick="checkAnswers()">Check Answers</button>
+            <button class="btn btn-reset" onclick="resetQuiz()">Reset</button>
+        </div>
+
+        <div class="results" id="results">
+            <h2>Results</h2>
+            <div class="score" id="score"></div>
+            <div class="score-message" id="message"></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "I have ___ finished my homework. I can go out now!",
+                options: ["yet", "already", "since", "for"],
+                correct: 1,
+                explanation: "Present Perfect with 'already' shows a completed action before now."
+            },
+            {
+                question: "She ___ been to Paris three times ___ 2020.",
+                options: ["has / since", "had / for", "has / for", "had / since"],
+                correct: 0,
+                explanation: "Present Perfect with 'since' + specific starting point in time."
+            },
+            {
+                question: "They haven't called me ___.",
+                options: ["already", "yet", "just", "since"],
+                correct: 1,
+                explanation: "'Yet' is used in negative sentences to mean 'up to now'."
+            },
+            {
+                question: "When I arrived at the cinema, the movie ___ started.",
+                options: ["has already", "have already", "had already", "has yet"],
+                correct: 2,
+                explanation: "Past Perfect with 'already' shows an action completed before another past action (arriving at the cinema)."
+            },
+            {
+                question: "I've known him ___ five years.",
+                options: ["since", "for", "already", "just"],
+                correct: 1,
+                explanation: "'For' is used with a period of time (five years)."
+            },
+            {
+                question: "Has Sarah finished the report ___? The boss is waiting!",
+                options: ["for", "since", "already", "yet"],
+                correct: 3,
+                explanation: "'Yet' is used in questions to ask if something has happened up to now."
+            },
+            {
+                question: "We ___ lived in this house ___ we got married.",
+                options: ["have / since", "had / for", "have / for", "has / since"],
+                correct: 0,
+                explanation: "Present Perfect with 'since' + a specific past event as starting point."
+            },
+            {
+                question: "She told me she ___ ___ seen that movie before.",
+                options: ["has / already", "had / already", "have / just", "had / yet"],
+                correct: 1,
+                explanation: "Past Perfect with 'already' in reported speech about a past experience."
+            },
+            {
+                question: "I ___ ___ arrived when the phone rang.",
+                options: ["have / just", "had / just", "has / already", "had / yet"],
+                correct: 1,
+                explanation: "Past Perfect with 'just' shows an action that had recently happened before another past action."
+            },
+            {
+                question: "They haven't decided on their vacation destination ___.",
+                options: ["already", "just", "yet", "since"],
+                correct: 2,
+                explanation: "'Yet' is used in negative Present Perfect sentences meaning 'up to this time'."
+            },
+            {
+                question: "We've been waiting ___ two hours!",
+                options: ["since", "already", "for", "yet"],
+                correct: 2,
+                explanation: "'For' is used with a duration of time (two hours)."
+            },
+            {
+                question: "When I saw John yesterday, he told me he ___ seen that movie twice.",
+                options: ["has already", "have already", "had already", "has yet"],
+                correct: 2,
+                explanation: "Past Perfect with 'already' shows the action (seeing the movie) happened before the past moment of telling."
+            },
+            {
+                question: "Have you seen my keys? I've ___ lost them!",
+                options: ["yet", "since", "just", "for"],
+                correct: 2,
+                explanation: "'Just' with Present Perfect emphasizes something happened very recently."
+            },
+            {
+                question: "She ___ been a teacher ___ 2015.",
+                options: ["has / since", "have / for", "had / since", "has / for"],
+                correct: 0,
+                explanation: "Present Perfect with 'since' + specific year as starting point."
+            },
+            {
+                question: "I couldn't go to the party because I ___ ___ spent all my money.",
+                options: ["have / already", "had / already", "has / just", "have / yet"],
+                correct: 1,
+                explanation: "Past Perfect with 'already' shows the money was spent before the party time."
+            },
+            {
+                question: "Have they finished the project ___?",
+                options: ["already", "yet", "just", "since"],
+                correct: 1,
+                explanation: "'Yet' is used in questions to ask if something has happened up to now."
+            },
+            {
+                question: "I've ___ spoken to him about this matter.",
+                options: ["yet", "since", "already", "for"],
+                correct: 2,
+                explanation: "'Already' shows the action is completed, often sooner than expected."
+            },
+            {
+                question: "They ___ been friends ___ childhood.",
+                options: ["have / since", "has / for", "had / since", "have / for"],
+                correct: 0,
+                explanation: "Present Perfect with 'since' + a point in the past (childhood)."
+            },
+            {
+                question: "When I got home, I realized I ___ ___ forgotten my wallet at the office.",
+                options: ["have / just", "had / just", "has / already", "have / yet"],
+                correct: 1,
+                explanation: "Past Perfect with 'just' shows a recent action before arriving home."
+            },
+            {
+                question: "We haven't received any news from them ___.",
+                options: ["already", "just", "for", "yet"],
+                correct: 3,
+                explanation: "'Yet' in negative Present Perfect means 'up to this point in time'."
+            }
+        ];
+
+        let userAnswers = new Array(questions.length).fill(null);
+        let checked = false;
+
+        function loadQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <div class="question-header">
+                        <span class="question-number">Question ${index + 1} of ${questions.length}</span>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">
+                        ${q.options.map((option, optIndex) => `
+                            <div class="option" onclick="selectOption(${index}, ${optIndex})">
+                                <input type="radio" name="q${index}" id="q${index}_${optIndex}" value="${optIndex}">
+                                <label for="q${index}_${optIndex}">${option}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectOption(questionIndex, optionIndex) {
+            if (checked) return;
+            
+            userAnswers[questionIndex] = optionIndex;
+            
+            // Uncheck all options for this question
+            const radios = document.getElementsByName(`q${questionIndex}`);
+            radios.forEach(radio => radio.checked = false);
+            
+            // Check selected option
+            document.getElementById(`q${questionIndex}_${optionIndex}`).checked = true;
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            const percentage = (answered / questions.length) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+
+        function checkAnswers() {
+            if (checked) return;
+            
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                alert(`Please answer all questions. ${unanswered} question(s) remaining.`);
+                return;
+            }
+
+            checked = true;
+            let score = 0;
+
+            questions.forEach((q, index) => {
+                const options = document.querySelectorAll(`[name="q${index}"]`);
+                const feedback = document.getElementById(`feedback${index}`);
+                
+                options.forEach((option, optIndex) => {
+                    const optionDiv = option.closest('.option');
+                    option.disabled = true;
+                    
+                    if (optIndex === q.correct) {
+                        optionDiv.classList.add('correct');
+                    }
+                    
+                    if (userAnswers[index] === optIndex && optIndex !== q.correct) {
+                        optionDiv.classList.add('incorrect');
+                    }
+                });
+
+                if (userAnswers[index] === q.correct) {
+                    score++;
+                    feedback.className = 'feedback correct-feedback show';
+                    feedback.textContent = '✓ Correct! ' + q.explanation;
+                } else {
+                    feedback.className = 'feedback incorrect-feedback show';
+                    feedback.textContent = '✗ ' + q.explanation;
+                }
+            });
+
+            displayResults(score);
+            document.getElementById('checkBtn').disabled = true;
+        }
+
+        function displayResults(score) {
+            const percentage = (score / questions.length) * 100;
+            const resultsDiv = document.getElementById('results');
+            const scoreDiv = document.getElementById('score');
+            const messageDiv = document.getElementById('message');
+
+            scoreDiv.textContent = `${score} / ${questions.length}`;
+            
+            let message = '';
+            if (percentage === 100) {
+                message = '🎉 Perfect! Excellent work!';
+            } else if (percentage >= 80) {
+                message = '👏 Great job! You\'re doing very well!';
+            } else if (percentage >= 60) {
+                message = '👍 Good effort! Keep practicing!';
+            } else {
+                message = '📚 Keep studying! Review the explanations above.';
+            }
+            
+            messageDiv.textContent = message;
+            resultsDiv.classList.add('show');
+            
+            // Scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetQuiz() {
+            userAnswers = new Array(questions.length).fill(null);
+            checked = false;
+            
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('checkBtn').disabled = false;
+            document.getElementById('progressBar').style.width = '0%';
+            
+            loadQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize
+        loadQuestions();
+    </script>
+</body>
+</html>

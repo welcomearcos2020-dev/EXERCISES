@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge C1 - Use of English Part 4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #434343 0%, #000000 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            color: #000;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .cambridge-badge {
+            background: linear-gradient(135deg, #434343 0%, #000000 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+
+        .exam-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #000;
+        }
+
+        .exam-info h3 {
+            color: #000;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .exam-info ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .exam-info li {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .exam-info strong {
+            color: #000;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #434343 0%, #000000 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .exercise {
+            background: #fafafa;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .exercise:hover {
+            background: #f5f5f5;
+        }
+
+        .exercise.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .exercise.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .original-sentence {
+            font-size: 1.05em;
+            margin-bottom: 20px;
+            padding: 12px;
+            background: white;
+            border-left: 3px solid #000;
+            border-radius: 5px;
+            line-height: 1.6;
+        }
+
+        .key-word-section {
+            margin: 15px 0;
+            padding: 15px;
+            background: #fff9e6;
+            border-radius: 8px;
+            border: 2px dashed #ffa940;
+        }
+
+        .key-word-label {
+            font-weight: bold;
+            color: #d46b08;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .key-word {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #d46b08;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .transformation-section {
+            margin-top: 15px;
+        }
+
+        .incomplete-sentence {
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .input-container {
+            display: inline-block;
+            position: relative;
+            margin: 0 5px;
+        }
+
+        .answer-input {
+            border: none;
+            border-bottom: 2px solid #000;
+            padding: 5px 10px;
+            font-size: 1em;
+            min-width: 300px;
+            background: #f0f0f0;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-bottom: 2px solid #434343;
+            background: white;
+        }
+
+        .word-count {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+            border-left: 4px solid #4caf50;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+            border-left: 4px solid #f44336;
+        }
+
+        .feedback-title {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .correct-answer {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 8px;
+            font-weight: normal;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #434343 0%, #000000 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 2em;
+            color: #000;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .answer-input {
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Cambridge C1 Advanced</h1>
+        <p class="subtitle"><span class="cambridge-badge">USE OF ENGLISH - PART 4</span></p>
+        <p class="subtitle">Key Word Transformations</p>
+
+        <div class="exam-info">
+            <h3>Instrucciones del Examen:</h3>
+            <ul>
+                <li>Completa la segunda frase para que tenga un <strong>significado similar</strong> a la primera</li>
+                <li>Debes usar la <strong>palabra clave</strong> que se proporciona (en mayúsculas)</li>
+                <li>No puedes cambiar la forma de la palabra clave</li>
+                <li>Usa entre <strong>2 y 5 palabras</strong> (incluyendo la palabra clave)</li>
+                <li>Las contracciones cuentan como dos palabras (don't = do not)</li>
+                <li>No escribas la frase completa, solo la parte que falta</li>
+            </ul>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0/10</div>
+        </div>
+
+        <div id="exercises"></div>
+
+        <div class="button-container">
+            <button onclick="checkAnswers()">✓ Comprobar Respuestas</button>
+            <button class="reset-btn" onclick="resetExercises()">↺ Reiniciar</button>
+        </div>
+
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            {
+                original: "I haven't seen John for three years.",
+                keyWord: "LAST",
+                incomplete: "The ___ three years ago.",
+                answers: ["last time I saw John was", "last I saw John was"],
+                explanation: "Patrón: 'The last time I saw...' o 'The last I saw...'"
+            },
+            {
+                original: "They cancelled the meeting because of the bad weather.",
+                keyWord: "OWING",
+                incomplete: "The meeting was cancelled ___ weather.",
+                answers: ["owing to the bad"],
+                explanation: "'Owing to' = because of (expresión formal de causa)"
+            },
+            {
+                original: "Sarah is a better cook than me.",
+                keyWord: "WELL",
+                incomplete: "I can't ___ Sarah.",
+                answers: ["cook as well as", "cook so well as"],
+                explanation: "Comparación de igualdad negativa: 'not as/so + adverb + as'"
+            },
+            {
+                original: "I regret not studying harder for the exam.",
+                keyWord: "WISH",
+                incomplete: "I ___ harder for the exam.",
+                answers: ["wish I had studied", "wish I'd studied"],
+                explanation: "Arrepentimiento pasado: 'wish + Past Perfect'"
+            },
+            {
+                original: "It's possible that he didn't receive the email.",
+                keyWord: "MIGHT",
+                incomplete: "He ___ the email.",
+                answers: ["might not have received", "mightn't have received"],
+                explanation: "Posibilidad pasada: 'might + have + participio'"
+            },
+            {
+                original: "The teacher made us do extra homework.",
+                keyWord: "WERE",
+                incomplete: "We ___ extra homework by the teacher.",
+                answers: ["were made to do"],
+                explanation: "Voz pasiva con 'make': 'be made to + infinitivo'"
+            },
+            {
+                original: "He succeeded in passing the driving test on his first attempt.",
+                keyWord: "MANAGED",
+                incomplete: "He ___ the driving test on his first attempt.",
+                answers: ["managed to pass"],
+                explanation: "'Succeed in -ing' = 'manage to + infinitivo'"
+            },
+            {
+                original: "I'm sure she wasn't at the party because I didn't see her.",
+                keyWord: "BEEN",
+                incomplete: "She ___ at the party because I didn't see her.",
+                answers: ["can't have been", "cannot have been"],
+                explanation: "Deducción negativa pasada: 'can't have been'"
+            },
+            {
+                original: "Despite studying hard, Tom failed the exam.",
+                keyWord: "THOUGH",
+                incomplete: "Tom failed the exam ___ hard.",
+                answers: ["even though he studied", "though he studied"],
+                explanation: "'Despite + -ing' = 'even though/though + clause'"
+            },
+            {
+                original: "It would be a good idea to book the tickets in advance.",
+                keyWord: "BETTER",
+                incomplete: "We ___ the tickets in advance.",
+                answers: ["had better book", "'d better book"],
+                explanation: "Consejo: 'had better + infinitivo' (sin 'to')"
+            }
+        ];
+
+        let answersChecked = false;
+
+        function normalizeAnswer(answer) {
+            return answer
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, ' ')
+                .replace(/'/g, "'");
+        }
+
+        function createExercises() {
+            const container = document.getElementById('exercises');
+            exercises.forEach((ex, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise';
+                div.id = `ex${index}`;
+                
+                div.innerHTML = `
+                    <div class="exercise-number">Question ${index + 1}</div>
+                    
+                    <div class="original-sentence">
+                        ${ex.original}
+                    </div>
+                    
+                    <div class="key-word-section">
+                        <div class="key-word-label">Use this word:</div>
+                        <div class="key-word">${ex.keyWord}</div>
+                    </div>
+                    
+                    <div class="transformation-section">
+                        <div class="incomplete-sentence">
+                            ${ex.incomplete.split('___')[0]}
+                            <div class="input-container">
+                                <input type="text" 
+                                       class="answer-input" 
+                                       id="input${index}" 
+                                       placeholder="Type your answer here...">
+                            </div>
+                            ${ex.incomplete.split('___')[1]}
+                        </div>
+                        <div class="word-count" id="wordCount${index}">Word count: 0 (max: 5)</div>
+                    </div>
+                    
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(div);
+
+                // Add word counter
+                const input = document.getElementById(`input${index}`);
+                input.addEventListener('input', function() {
+                    const wordCount = this.value.trim() ? this.value.trim().split(/\s+/).length : 0;
+                    const wordCountDiv = document.getElementById(`wordCount${index}`);
+                    wordCountDiv.textContent = `Word count: ${wordCount} (max: 5)`;
+                    if (wordCount > 5) {
+                        wordCountDiv.style.color = '#f44336';
+                        wordCountDiv.style.fontWeight = 'bold';
+                    } else {
+                        wordCountDiv.style.color = '#999';
+                        wordCountDiv.style.fontWeight = 'normal';
+                    }
+                });
+            });
+        }
+
+        function checkAnswers() {
+            answersChecked = true;
+            let correct = 0;
+            const total = exercises.length;
+
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                const input = document.getElementById(`input${index}`);
+                const userAnswer = normalizeAnswer(input.value);
+                
+                // Check word count
+                const wordCount = userAnswer.trim() ? userAnswer.trim().split(/\s+/).length : 0;
+                
+                if (!userAnswer) {
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    feedbackDiv.innerHTML = `
+                        <div class="feedback-title">✗ No answer provided</div>
+                        <div class="correct-answer">
+                            <strong>Possible answer(s):</strong><br>
+                            ${ex.answers.map(ans => `• ${ans}`).join('<br>')}
+                        </div>
+                        <div style="margin-top: 10px; font-weight: normal;">${ex.explanation}</div>
+                    `;
+                } else if (wordCount > 5) {
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    feedbackDiv.innerHTML = `
+                        <div class="feedback-title">✗ Too many words (${wordCount}/5 max)</div>
+                        <div class="correct-answer">
+                            <strong>Possible answer(s):</strong><br>
+                            ${ex.answers.map(ans => `• ${ans}`).join('<br>')}
+                        </div>
+                        <div style="margin-top: 10px; font-weight: normal;">${ex.explanation}</div>
+                    `;
+                } else {
+                    // Check if answer matches any acceptable answer
+                    const normalizedAnswers = ex.answers.map(a => normalizeAnswer(a));
+                    const isCorrect = normalizedAnswers.includes(userAnswer);
+
+                    if (isCorrect) {
+                        correct++;
+                        exerciseDiv.classList.remove('incorrect');
+                        exerciseDiv.classList.add('correct');
+                        feedbackDiv.className = 'feedback correct show';
+                        feedbackDiv.innerHTML = `
+                            <div class="feedback-title">✓ Correct!</div>
+                            <div style="margin-top: 8px; font-weight: normal;">${ex.explanation}</div>
+                        `;
+                    } else {
+                        exerciseDiv.classList.remove('correct');
+                        exerciseDiv.classList.add('incorrect');
+                        feedbackDiv.className = 'feedback incorrect show';
+                        feedbackDiv.innerHTML = `
+                            <div class="feedback-title">✗ Incorrect</div>
+                            <div style="margin-top: 8px; font-weight: normal;">
+                                <strong>Your answer:</strong> ${input.value}
+                            </div>
+                            <div class="correct-answer">
+                                <strong>Possible answer(s):</strong><br>
+                                ${ex.answers.map(ans => `• ${ans}`).join('<br>')}
+                            </div>
+                            <div style="margin-top: 10px; font-weight: normal;">${ex.explanation}</div>
+                        `;
+                    }
+                }
+            });
+
+            updateProgress(correct, total);
+            showScore(correct, total);
+            
+            // Disable all inputs after checking
+            document.querySelectorAll('.answer-input').forEach(input => {
+                input.disabled = true;
+            });
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateProgress(correct, total) {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (correct / total) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${correct}/${total}`;
+        }
+
+        function showScore(correct, total) {
+            const scoreDiv = document.getElementById('score');
+            const percentage = Math.round((correct / total) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = '¡Cambridge C1 Ready!';
+                emoji = '🏆';
+            } else if (percentage >= 70) {
+                message = '¡Muy bien para C1!';
+                emoji = '🌟';
+            } else if (percentage >= 50) {
+                message = '¡Buen intento en C1!';
+                emoji = '👏';
+            } else {
+                message = 'Sigue practicando C1';
+                emoji = '💪';
+            }
+
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 10px;">${emoji}</div>
+                <div>${message}</div>
+                <div class="score-number">${correct}/${total}</div>
+                <div style="margin-top: 10px; color: #666;">${percentage}% correcto</div>
+                <div style="margin-top: 15px; font-size: 0.9em; color: #666;">
+                    En el examen Cambridge C1, cada pregunta vale 2 puntos.<br>
+                    Tu puntuación: <strong>${correct * 2}/${total * 2}</strong> puntos
+                </div>
+            `;
+            scoreDiv.classList.add('show');
+        }
+
+        function resetExercises() {
+            answersChecked = false;
+            
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                const input = document.getElementById(`input${index}`);
+                const wordCountDiv = document.getElementById(`wordCount${index}`);
+                
+                exerciseDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.classList.remove('show');
+                input.value = '';
+                input.disabled = false;
+                wordCountDiv.textContent = 'Word count: 0 (max: 5)';
+                wordCountDiv.style.color = '#999';
+                wordCountDiv.style.fontWeight = 'normal';
+            });
+
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.classList.remove('show');
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0/10';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize exercises on page load
+        createExercises();
+    </script>
+</body>
+</html>

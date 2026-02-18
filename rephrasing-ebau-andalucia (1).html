@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rephrasing EBAU Andalucía - 50 Ejercicios</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        h1 {
+            color: #1e3c72;
+            font-size: 2.3em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        
+        .exam-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.95em;
+            color: #1565c0;
+        }
+        
+        .progress-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            height: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #1e3c72, #2a5298);
+            height: 100%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .stat-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .filter-btn:hover {
+            background: #f5f5f5;
+        }
+        
+        .filter-btn.active {
+            background: #1e3c72;
+            color: white;
+            border-color: #1e3c72;
+        }
+        
+        .exercise-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .exercise-number {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+        
+        .type-badge {
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .original-sentence {
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #1e3c72;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .sentence-label {
+            font-size: 0.85em;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        .sentence-text {
+            font-size: 1.15em;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .instruction {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #856404;
+        }
+        
+        .answer-section {
+            margin-bottom: 20px;
+        }
+        
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.05em;
+            margin-bottom: 15px;
+            font-family: inherit;
+        }
+        
+        .answer-input:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+        
+        .answer-input.correct {
+            border-color: #4caf50;
+            background: #f1f8f4;
+        }
+        
+        .answer-input.incorrect {
+            border-color: #f44336;
+            background: #fef5f5;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-check {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+        }
+        
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+        }
+        
+        .btn-hint {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .btn-hint:hover {
+            background: #ffb300;
+        }
+        
+        .btn-next {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-next:hover {
+            background: #45a049;
+        }
+        
+        .btn-skip {
+            background: #9e9e9e;
+            color: white;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+        }
+        
+        .feedback.correct {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .feedback.incorrect {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+        
+        .feedback-title {
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: inherit;
+        }
+        
+        .correct-answer {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .explanation {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .results {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .results h2 {
+            color: #1e3c72;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+        }
+        
+        .score-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .score-excellent {
+            background: linear-gradient(135deg, #4caf50, #8bc34a);
+        }
+        
+        .score-good {
+            background: linear-gradient(135deg, #2196f3, #03a9f4);
+        }
+        
+        .score-needs-practice {
+            background: linear-gradient(135deg, #ff9800, #ffc107);
+        }
+        
+        .score-poor {
+            background: linear-gradient(135deg, #f44336, #e91e63);
+        }
+        
+        .score-label {
+            font-size: 0.4em;
+            margin-top: 5px;
+        }
+        
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .result-stat {
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+        
+        .result-stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .result-stat-label {
+            color: #666;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .exercise-header {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Rephrasing EBAU Andalucía</h1>
+            <p class="subtitle">50 Ejercicios de Transformación - Nivel 2º Bachillerato</p>
+            <div class="exam-info">
+                <strong>💡 Instrucciones:</strong> Transforma cada frase según la indicación, manteniendo el mismo significado. 
+                Recuerda usar la estructura gramatical correcta y prestar atención a los detalles.
+            </div>
+        </div>
+        
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%">0 / 50</div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number" id="stat-correct">0</div>
+                    <div class="stat-label">Correctas</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="stat-incorrect">0</div>
+                    <div class="stat-label">Incorrectas</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="stat-pending">50</div>
+                    <div class="stat-label">Pendientes</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="stat-percentage">0%</div>
+                    <div class="stat-label">Aciertos</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="filter-section">
+            <div style="margin-bottom: 10px; font-weight: 600; color: #1e3c72;">Filtrar por tipo:</div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterExercises('all')">Todas (50)</button>
+                <button class="filter-btn" onclick="filterExercises('passive')">Pasiva (8)</button>
+                <button class="filter-btn" onclick="filterExercises('conditionals')">Condicionales (8)</button>
+                <button class="filter-btn" onclick="filterExercises('reported')">Estilo Indirecto (7)</button>
+                <button class="filter-btn" onclick="filterExercises('relatives')">Relativas (6)</button>
+                <button class="filter-btn" onclick="filterExercises('wish')">Wish/If only (5)</button>
+                <button class="filter-btn" onclick="filterExercises('modals')">Modales (6)</button>
+                <button class="filter-btn" onclick="filterExercises('other')">Otras (10)</button>
+            </div>
+        </div>
+        
+        <div id="exercise-container"></div>
+        
+        <div id="results-container" class="hidden"></div>
+    </div>
+    
+    <script>
+        const exercises = [
+            // PASSIVE VOICE (8)
+            {
+                type: 'passive',
+                original: 'They are building a new hospital in the city centre.',
+                instruction: 'Begin with: A new hospital...',
+                answer: 'A new hospital is being built in the city centre',
+                alternatives: ['A new hospital is being built in the city center'],
+                explanation: 'Presente continuo en pasiva: is/are being + participio pasado. "By them" se omite porque es información obvia.',
+                hint: 'Presente continuo en pasiva: is/are + being + past participle'
+            },
+            {
+                type: 'passive',
+                original: 'Someone has stolen my bike.',
+                instruction: 'Begin with: My bike...',
+                answer: 'My bike has been stolen',
+                alternatives: [],
+                explanation: 'Presente perfecto en pasiva: has/have been + participio pasado.',
+                hint: 'Presente perfecto pasivo: has/have + been + past participle'
+            },
+            {
+                type: 'passive',
+                original: 'They will announce the results tomorrow.',
+                instruction: 'Begin with: The results...',
+                answer: 'The results will be announced tomorrow',
+                alternatives: [],
+                explanation: 'Futuro simple en pasiva: will be + participio pasado.',
+                hint: 'Futuro pasivo: will + be + past participle'
+            },
+            {
+                type: 'passive',
+                original: 'People say that he is very rich.',
+                instruction: 'Begin with: He...',
+                answer: 'He is said to be very rich',
+                alternatives: [],
+                explanation: 'Estructura impersonal: is said to + infinitivo.',
+                hint: 'Construcción impersonal: is said/believed/thought + to be'
+            },
+            {
+                type: 'passive',
+                original: 'You must do your homework.',
+                instruction: 'Begin with: Your homework...',
+                answer: 'Your homework must be done',
+                alternatives: [],
+                explanation: 'Modal en pasiva: must be + participio pasado.',
+                hint: 'Modal pasivo: modal + be + past participle'
+            },
+            {
+                type: 'passive',
+                original: 'They made him wait for two hours.',
+                instruction: 'Begin with: He...',
+                answer: 'He was made to wait for two hours',
+                alternatives: [],
+                explanation: 'Con "make" en pasiva añadimos "to" antes del infinitivo: was made to wait.',
+                hint: 'Con "make" en pasiva se añade "to": was made to + infinitive'
+            },
+            {
+                type: 'passive',
+                original: 'Nobody has used this room for years.',
+                instruction: 'Begin with: This room...',
+                answer: 'This room hasn\'t been used for years',
+                alternatives: ['This room has not been used for years'],
+                explanation: 'Nobody se convierte en negativo: hasn\'t been used.',
+                hint: 'Nobody/No one → forma negativa en pasiva'
+            },
+            {
+                type: 'passive',
+                original: 'They are going to build a new bridge.',
+                instruction: 'Begin with: A new bridge...',
+                answer: 'A new bridge is going to be built',
+                alternatives: [],
+                explanation: 'Going to en pasiva: is/are going to be + participio pasado.',
+                hint: 'Going to pasivo: is/are going to + be + past participle'
+            },
+            
+            // CONDITIONALS (8)
+            {
+                type: 'conditionals',
+                original: 'I don\'t have a car, so I can\'t give you a lift.',
+                instruction: 'Begin with: If I...',
+                answer: 'If I had a car, I could give you a lift',
+                alternatives: ['If I had a car I could give you a lift'],
+                explanation: 'Segundo condicional (situación irreal presente): If + pasado simple, would/could + infinitivo.',
+                hint: 'Segundo condicional: If + past simple, would/could + infinitive'
+            },
+            {
+                type: 'conditionals',
+                original: 'She didn\'t study, so she failed the exam.',
+                instruction: 'Begin with: If she...',
+                answer: 'If she had studied, she wouldn\'t have failed the exam',
+                alternatives: ['If she had studied she wouldn\'t have failed the exam', 'If she had studied, she would not have failed the exam'],
+                explanation: 'Tercer condicional (pasado irreal): If + past perfect, would have + participio.',
+                hint: 'Tercer condicional: If + past perfect, would have + past participle'
+            },
+            {
+                type: 'conditionals',
+                original: 'You won\'t pass unless you study harder.',
+                instruction: 'Begin with: You won\'t pass if...',
+                answer: 'You won\'t pass if you don\'t study harder',
+                alternatives: ['You won\'t pass if you do not study harder'],
+                explanation: 'Unless = if not. Se transforma en forma negativa.',
+                hint: 'Unless = if not'
+            },
+            {
+                type: 'conditionals',
+                original: 'Provided that you arrive on time, we\'ll wait for you.',
+                instruction: 'Begin with: We\'ll wait for you as long as...',
+                answer: 'We\'ll wait for you as long as you arrive on time',
+                alternatives: [],
+                explanation: 'Provided that = as long as (siempre que).',
+                hint: 'Provided that = as long as'
+            },
+            {
+                type: 'conditionals',
+                original: 'I would have called you if I had known you were ill.',
+                instruction: 'Begin with: I didn\'t call you because...',
+                answer: 'I didn\'t call you because I didn\'t know you were ill',
+                alternatives: [],
+                explanation: 'Convertir tercer condicional a pasado simple con "because".',
+                hint: 'Cambiar estructura condicional a causa-efecto en pasado'
+            },
+            {
+                type: 'conditionals',
+                original: 'Without your help, I couldn\'t have finished it.',
+                instruction: 'Begin with: If you...',
+                answer: 'If you hadn\'t helped me, I couldn\'t have finished it',
+                alternatives: ['If you had not helped me, I couldn\'t have finished it', 'If you hadn\'t helped me I couldn\'t have finished it'],
+                explanation: 'Without = if not. Tercer condicional: If + hadn\'t + participio.',
+                hint: 'Without = If not (tercer condicional)'
+            },
+            {
+                type: 'conditionals',
+                original: 'I\'ll lend you the money on condition that you pay me back next week.',
+                instruction: 'Begin with: I\'ll lend you the money if...',
+                answer: 'I\'ll lend you the money if you pay me back next week',
+                alternatives: [],
+                explanation: 'On condition that = if (con condición).',
+                hint: 'On condition that = if'
+            },
+            {
+                type: 'conditionals',
+                original: 'He would be healthier if he didn\'t smoke.',
+                instruction: 'Begin with: He isn\'t healthy because...',
+                answer: 'He isn\'t healthy because he smokes',
+                alternatives: [],
+                explanation: 'Convertir segundo condicional a presente simple con "because".',
+                hint: 'Transformar condicional irreal presente a causa-efecto real'
+            },
+            
+            // REPORTED SPEECH (7)
+            {
+                type: 'reported',
+                original: '"I will call you tomorrow," she said.',
+                instruction: 'Begin with: She said...',
+                answer: 'She said she would call me the next day',
+                alternatives: ['She said that she would call me the next day', 'She said she would call me the following day'],
+                explanation: 'Estilo indirecto: will → would, tomorrow → the next day/the following day, you → me.',
+                hint: 'will → would, tomorrow → the next day, cambiar pronombres'
+            },
+            {
+                type: 'reported',
+                original: '"Where do you live?" he asked me.',
+                instruction: 'Begin with: He asked me...',
+                answer: 'He asked me where I lived',
+                alternatives: [],
+                explanation: 'Pregunta indirecta: orden normal (sujeto + verbo), do you → I, presente → pasado.',
+                hint: 'Pregunta indirecta: where + sujeto + verbo (sin auxiliar)'
+            },
+            {
+                type: 'reported',
+                original: '"Don\'t forget to lock the door," she told me.',
+                instruction: 'Begin with: She told me...',
+                answer: 'She told me not to forget to lock the door',
+                alternatives: [],
+                explanation: 'Imperativo negativo en estilo indirecto: told + objeto + not to + infinitivo.',
+                hint: 'Imperativo negativo: told + me + not to + infinitive'
+            },
+            {
+                type: 'reported',
+                original: '"I have been living here for five years," he said.',
+                instruction: 'Begin with: He said...',
+                answer: 'He said he had been living there for five years',
+                alternatives: ['He said that he had been living there for five years'],
+                explanation: 'Present perfect continuous → past perfect continuous. Here → there.',
+                hint: 'Present perfect → past perfect, here → there'
+            },
+            {
+                type: 'reported',
+                original: '"Did you enjoy the party?" she asked.',
+                instruction: 'Begin with: She asked me...',
+                answer: 'She asked me if I had enjoyed the party',
+                alternatives: ['She asked me whether I had enjoyed the party'],
+                explanation: 'Pregunta yes/no indirecta: if/whether + sujeto + verbo. Pasado simple → past perfect.',
+                hint: 'Pregunta yes/no: if/whether + sujeto + verbo en pasado'
+            },
+            {
+                type: 'reported',
+                original: '"I can\'t come to the meeting," John said.',
+                instruction: 'Begin with: John said...',
+                answer: 'John said he couldn\'t come to the meeting',
+                alternatives: ['John said that he couldn\'t come to the meeting', 'John said he could not come to the meeting'],
+                explanation: 'Can → could en estilo indirecto.',
+                hint: 'can → could'
+            },
+            {
+                type: 'reported',
+                original: '"Please help me with this exercise," Maria said.',
+                instruction: 'Begin with: Maria asked me...',
+                answer: 'Maria asked me to help her with that exercise',
+                alternatives: [],
+                explanation: 'Petición: asked + objeto + to + infinitivo. This → that, me → her.',
+                hint: 'Please (petición): asked + me + to + infinitive'
+            },
+            
+            // RELATIVE CLAUSES (6)
+            {
+                type: 'relatives',
+                original: 'The man was very helpful. I spoke to him yesterday.',
+                instruction: 'Join using a relative pronoun.',
+                answer: 'The man I spoke to yesterday was very helpful',
+                alternatives: ['The man who I spoke to yesterday was very helpful', 'The man that I spoke to yesterday was very helpful', 'The man to whom I spoke yesterday was very helpful'],
+                explanation: 'Oración de relativo con preposición. El pronombre puede omitirse cuando no es sujeto.',
+                hint: 'Unir con who/that o sin pronombre (preposición al final)'
+            },
+            {
+                type: 'relatives',
+                original: 'The book is very interesting. I bought it last week.',
+                instruction: 'Join using "which".',
+                answer: 'The book which I bought last week is very interesting',
+                alternatives: ['The book I bought last week is very interesting', 'The book that I bought last week is very interesting'],
+                explanation: 'Oración de relativo de objeto. Which/that puede omitirse.',
+                hint: 'Which + sujeto + verbo (which puede omitirse)'
+            },
+            {
+                type: 'relatives',
+                original: 'I met a girl. Her brother works with you.',
+                instruction: 'Join using a relative pronoun.',
+                answer: 'I met a girl whose brother works with you',
+                alternatives: [],
+                explanation: 'Whose = cuyo/a. Se usa para posesión.',
+                hint: 'Para posesión usa "whose"'
+            },
+            {
+                type: 'relatives',
+                original: 'This is the restaurant. We had dinner there last night.',
+                instruction: 'Join using "where".',
+                answer: 'This is the restaurant where we had dinner last night',
+                alternatives: [],
+                explanation: 'Where se usa para lugares. There se omite.',
+                hint: 'Where = lugar (omitir "there")'
+            },
+            {
+                type: 'relatives',
+                original: 'The day was wonderful. We got married on that day.',
+                instruction: 'Join using "when".',
+                answer: 'The day when we got married was wonderful',
+                alternatives: ['The day we got married was wonderful'],
+                explanation: 'When se usa para tiempo. On that day se omite.',
+                hint: 'When = tiempo (omitir "on that day")'
+            },
+            {
+                type: 'relatives',
+                original: 'She told me the reason. She was late for that reason.',
+                instruction: 'Join using "why".',
+                answer: 'She told me the reason why she was late',
+                alternatives: ['She told me why she was late'],
+                explanation: 'Why se usa para razones. For that reason se omite.',
+                hint: 'Why = razón (omitir "for that reason")'
+            },
+            
+            // WISH / IF ONLY (5)
+            {
+                type: 'wish',
+                original: 'I\'m sorry I don\'t know her phone number.',
+                instruction: 'Begin with: I wish...',
+                answer: 'I wish I knew her phone number',
+                alternatives: [],
+                explanation: 'I wish + pasado simple para lamentar situaciones presentes.',
+                hint: 'I wish + past simple (situación presente)'
+            },
+            {
+                type: 'wish',
+                original: 'I regret buying this car.',
+                instruction: 'Begin with: I wish...',
+                answer: 'I wish I hadn\'t bought this car',
+                alternatives: ['I wish I had not bought this car'],
+                explanation: 'I wish + past perfect para lamentar acciones pasadas.',
+                hint: 'I wish + past perfect (acción pasada)'
+            },
+            {
+                type: 'wish',
+                original: 'I\'m sorry you can\'t come to the party.',
+                instruction: 'Begin with: I wish...',
+                answer: 'I wish you could come to the party',
+                alternatives: [],
+                explanation: 'I wish + could para situaciones presentes imposibles.',
+                hint: 'can → could con "I wish"'
+            },
+            {
+                type: 'wish',
+                original: 'It\'s a pity that it\'s raining.',
+                instruction: 'Begin with: I wish...',
+                answer: 'I wish it wasn\'t raining',
+                alternatives: ['I wish it weren\'t raining'],
+                explanation: 'I wish + pasado continuo para lamentar acciones en progreso.',
+                hint: 'I wish + past continuous (acción en progreso)'
+            },
+            {
+                type: 'wish',
+                original: 'I\'m annoyed because he keeps interrupting me.',
+                instruction: 'Begin with: I wish...',
+                answer: 'I wish he would stop interrupting me',
+                alternatives: ['I wish he wouldn\'t interrupt me'],
+                explanation: 'I wish + would/wouldn\'t para expresar molestia por hábitos de otras personas.',
+                hint: 'I wish + would/wouldn\'t (hábitos molestos de otros)'
+            },
+            
+            // MODAL VERBS (6)
+            {
+                type: 'modals',
+                original: 'It isn\'t necessary for you to come early.',
+                instruction: 'Begin with: You don\'t...',
+                answer: 'You don\'t have to come early',
+                alternatives: ['You don\'t need to come early'],
+                explanation: 'Falta de necesidad: don\'t have to / don\'t need to.',
+                hint: 'No necesario = don\'t have to / don\'t need to'
+            },
+            {
+                type: 'modals',
+                original: 'I\'m sure she is at home.',
+                instruction: 'Begin with: She must...',
+                answer: 'She must be at home',
+                alternatives: [],
+                explanation: 'Must = deducción lógica en presente.',
+                hint: 'Deducción presente: must + be/infinitive'
+            },
+            {
+                type: 'modals',
+                original: 'Perhaps they went to the cinema.',
+                instruction: 'Begin with: They may...',
+                answer: 'They may have gone to the cinema',
+                alternatives: ['They might have gone to the cinema'],
+                explanation: 'May/might have + participio = posibilidad en el pasado.',
+                hint: 'Posibilidad pasado: may/might + have + past participle'
+            },
+            {
+                type: 'modals',
+                original: 'It was wrong of you to lie to her.',
+                instruction: 'Begin with: You shouldn\'t...',
+                answer: 'You shouldn\'t have lied to her',
+                alternatives: [],
+                explanation: 'Shouldn\'t have + participio = crítica de acción pasada.',
+                hint: 'Crítica pasado: shouldn\'t have + past participle'
+            },
+            {
+                type: 'modals',
+                original: 'I advise you to see a doctor.',
+                instruction: 'Begin with: You should...',
+                answer: 'You should see a doctor',
+                alternatives: ['You ought to see a doctor'],
+                explanation: 'Should/ought to = consejo.',
+                hint: 'Consejo: should / ought to + infinitive'
+            },
+            {
+                type: 'modals',
+                original: 'I\'m certain he didn\'t steal the money.',
+                instruction: 'Begin with: He can\'t...',
+                answer: 'He can\'t have stolen the money',
+                alternatives: [],
+                explanation: 'Can\'t have + participio = imposibilidad/deducción negativa en pasado.',
+                hint: 'Imposibilidad pasado: can\'t have + past participle'
+            },
+            
+            // OTHER STRUCTURES (10)
+            {
+                type: 'other',
+                original: 'She is too young to drive.',
+                instruction: 'Begin with: She isn\'t...',
+                answer: 'She isn\'t old enough to drive',
+                alternatives: [],
+                explanation: 'Too + adjetivo → not + adjetivo opuesto + enough.',
+                hint: 'too + adj → not + opposite adj + enough'
+            },
+            {
+                type: 'other',
+                original: 'This is the first time I\'ve eaten sushi.',
+                instruction: 'Begin with: I have never...',
+                answer: 'I have never eaten sushi before',
+                alternatives: [],
+                explanation: 'First time + present perfect → never + present perfect + before.',
+                hint: 'First time → never... before'
+            },
+            {
+                type: 'other',
+                original: 'He started working here three years ago.',
+                instruction: 'Begin with: He has...',
+                answer: 'He has been working here for three years',
+                alternatives: [],
+                explanation: 'Pasado simple con "ago" → present perfect continuous con "for".',
+                hint: 'Started... ago → has been -ing... for'
+            },
+            {
+                type: 'other',
+                original: 'Despite being tired, she went to the gym.',
+                instruction: 'Begin with: Although...',
+                answer: 'Although she was tired, she went to the gym',
+                alternatives: [],
+                explanation: 'Despite + gerundio → Although + sujeto + verbo.',
+                hint: 'Despite + -ing → Although + subject + verb'
+            },
+            {
+                type: 'other',
+                original: 'She prefers coffee to tea.',
+                instruction: 'Begin with: She likes coffee...',
+                answer: 'She likes coffee better than tea',
+                alternatives: ['She likes coffee more than tea'],
+                explanation: 'Prefers X to Y → likes X better/more than Y.',
+                hint: 'prefers... to → likes... better/more than'
+            },
+            {
+                type: 'other',
+                original: 'It\'s such an interesting book that I can\'t put it down.',
+                instruction: 'Begin with: It\'s so...',
+                answer: 'It\'s so interesting that I can\'t put it down',
+                alternatives: [],
+                explanation: 'Such + (a/an) + adjetivo + sustantivo → so + adjetivo.',
+                hint: 'such (a/an) + adj + noun → so + adj'
+            },
+            {
+                type: 'other',
+                original: 'As soon as I arrive, I\'ll call you.',
+                instruction: 'Begin with: I\'ll call you the moment...',
+                answer: 'I\'ll call you the moment I arrive',
+                alternatives: [],
+                explanation: 'As soon as = the moment = immediately when.',
+                hint: 'as soon as = the moment'
+            },
+            {
+                type: 'other',
+                original: 'He not only speaks English but also French.',
+                instruction: 'Begin with: He speaks both...',
+                answer: 'He speaks both English and French',
+                alternatives: [],
+                explanation: 'Not only... but also → both... and.',
+                hint: 'not only... but also → both... and'
+            },
+            {
+                type: 'other',
+                original: 'Why don\'t we go to the beach?',
+                instruction: 'Begin with: Let\'s...',
+                answer: 'Let\'s go to the beach',
+                alternatives: [],
+                explanation: 'Why don\'t we → Let\'s (sugerencia).',
+                hint: 'Why don\'t we → Let\'s'
+            },
+            {
+                type: 'other',
+                original: 'She sings better than anyone else in the class.',
+                instruction: 'Begin with: Nobody...',
+                answer: 'Nobody in the class sings better than her',
+                alternatives: ['Nobody sings better than her in the class', 'Nobody in the class sings as well as her'],
+                explanation: 'Comparativo → superlativo con "nobody".',
+                hint: 'Comparativo con "better than anyone" → "nobody... better than"'
+            }
+        ];
+        
+        let currentFilter = 'all';
+        let currentIndex = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let filteredExercises = [...exercises];
+        let checkedExercises = [];
+        
+        function filterExercises(type) {
+            currentFilter = type;
+            currentIndex = 0;
+            
+            // Actualizar botones
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filtrar ejercicios
+            if (type === 'all') {
+                filteredExercises = [...exercises];
+            } else {
+                filteredExercises = exercises.filter(ex => ex.type === type);
+            }
+            
+            showExercise();
+        }
+        
+        function showExercise() {
+            if (currentIndex >= filteredExercises.length) {
+                showResults();
+                return;
+            }
+            
+            const exercise = filteredExercises[currentIndex];
+            const container = document.getElementById('exercise-container');
+            
+            // Actualizar progreso
+            updateProgress();
+            
+            // Obtener número real del ejercicio en el array original
+            const realIndex = exercises.indexOf(exercise) + 1;
+            
+            const html = `
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <div class="exercise-number">Ejercicio ${currentIndex + 1} de ${filteredExercises.length} (Nº ${realIndex}/50)</div>
+                        <div class="type-badge">${getTypeName(exercise.type)}</div>
+                    </div>
+                    
+                    <div class="original-sentence">
+                        <div class="sentence-label">Frase Original:</div>
+                        <div class="sentence-text">${exercise.original}</div>
+                    </div>
+                    
+                    <div class="instruction">
+                        📋 ${exercise.instruction}
+                    </div>
+                    
+                    <div class="answer-section">
+                        <textarea class="answer-input" id="user-answer" rows="2" 
+                                  placeholder="Escribe tu respuesta aquí..."></textarea>
+                    </div>
+                    
+                    <div class="buttons">
+                        <button class="btn btn-check" onclick="checkAnswer()">✓ Comprobar</button>
+                        <button class="btn btn-skip" onclick="skipExercise()">→ Saltar</button>
+                    </div>
+                    
+                    <div class="feedback" id="feedback"></div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            document.getElementById('user-answer').focus();
+        }
+        
+        function getTypeName(type) {
+            const names = {
+                'passive': 'Voz Pasiva',
+                'conditionals': 'Condicionales',
+                'reported': 'Estilo Indirecto',
+                'relatives': 'Oraciones de Relativo',
+                'wish': 'Wish / If only',
+                'modals': 'Verbos Modales',
+                'other': 'Otras Estructuras'
+            };
+            return names[type] || type;
+        }
+        
+        function normalizeAnswer(answer) {
+            return answer
+                .toLowerCase()
+                .trim()
+                .replace(/[.!?]+$/, '')  // Eliminar puntuación final
+                .replace(/\s+/g, ' ')    // Normalizar espacios
+                .replace(/['']/g, "'");  // Normalizar apóstrofes
+        }
+        
+        function checkAnswer() {
+            const exercise = filteredExercises[currentIndex];
+            const userAnswer = document.getElementById('user-answer').value;
+            const feedback = document.getElementById('feedback');
+            const input = document.getElementById('user-answer');
+            
+            if (!userAnswer.trim()) {
+                alert('Por favor, escribe una respuesta');
+                return;
+            }
+            
+            const normalizedUser = normalizeAnswer(userAnswer);
+            const normalizedCorrect = normalizeAnswer(exercise.answer);
+            const normalizedAlternatives = exercise.alternatives.map(alt => normalizeAnswer(alt));
+            
+            const isCorrect = normalizedUser === normalizedCorrect || 
+                            normalizedAlternatives.includes(normalizedUser);
+            
+            // Marcar como comprobado
+            if (!checkedExercises.includes(currentIndex)) {
+                checkedExercises.push(currentIndex);
+                if (isCorrect) {
+                    correctCount++;
+                } else {
+                    incorrectCount++;
+                }
+                updateProgress();
+            }
+            
+            input.disabled = true;
+            input.className = isCorrect ? 'answer-input correct' : 'answer-input incorrect';
+            
+            if (isCorrect) {
+                feedback.className = 'feedback correct show';
+                feedback.innerHTML = `
+                    <div class="feedback-title">✓ ¡Correcto! ¡Excelente trabajo!</div>
+                    <div class="explanation"><strong>Explicación:</strong> ${exercise.explanation}</div>
+                `;
+            } else {
+                let alternativesText = '';
+                if (exercise.alternatives.length > 0) {
+                    alternativesText = '<div style="margin-top: 10px;"><strong>Otras respuestas válidas:</strong><br>' +
+                        exercise.alternatives.map(alt => `• ${alt}`).join('<br>') + '</div>';
+                }
+                
+                feedback.className = 'feedback incorrect show';
+                feedback.innerHTML = `
+                    <div class="feedback-title">✗ Incorrecto</div>
+                    <div class="correct-answer">
+                        <strong>Respuesta correcta:</strong><br>
+                        ${exercise.answer}
+                        ${alternativesText}
+                    </div>
+                    <div class="explanation"><strong>Explicación:</strong> ${exercise.explanation}</div>
+                `;
+            }
+            
+            // Cambiar botones
+            const buttonsDiv = document.querySelector('.buttons');
+            buttonsDiv.innerHTML = `
+                <button class="btn btn-next" onclick="nextExercise()">
+                    ${currentIndex < filteredExercises.length - 1 ? 'Siguiente Ejercicio →' : 'Ver Resultados'}
+                </button>
+            `;
+        }
+        
+        function skipExercise() {
+            if (confirm('¿Seguro que quieres saltar este ejercicio? Se marcará como incorrecto.')) {
+                if (!checkedExercises.includes(currentIndex)) {
+                    checkedExercises.push(currentIndex);
+                    incorrectCount++;
+                    updateProgress();
+                }
+                nextExercise();
+            }
+        }
+        
+        function nextExercise() {
+            currentIndex++;
+            showExercise();
+        }
+        
+        function updateProgress() {
+            const total = filteredExercises.length;
+            const completed = checkedExercises.length;
+            const percentage = Math.round((completed / total) * 100);
+            
+            document.getElementById('progress-fill').style.width = percentage + '%';
+            document.getElementById('progress-fill').textContent = `${completed} / ${total}`;
+            
+            document.getElementById('stat-correct').textContent = correctCount;
+            document.getElementById('stat-incorrect').textContent = incorrectCount;
+            document.getElementById('stat-pending').textContent = total - completed;
+            
+            const accuracyPercentage = completed > 0 ? Math.round((correctCount / completed) * 100) : 0;
+            document.getElementById('stat-percentage').textContent = accuracyPercentage + '%';
+        }
+        
+        function showResults() {
+            document.getElementById('exercise-container').classList.add('hidden');
+            
+            const total = filteredExercises.length;
+            const percentage = Math.round((correctCount / total) * 100);
+            
+            let scoreClass = 'score-poor';
+            let message = '¡Sigue practicando!';
+            let advice = 'Necesitas más práctica. Repasa la teoría y vuelve a intentarlo.';
+            
+            if (percentage >= 90) {
+                scoreClass = 'score-excellent';
+                message = '¡Excelente! ¡Eres un experto!';
+                advice = '¡Dominas perfectamente estas estructuras! Estás listo para la EBAU.';
+            } else if (percentage >= 75) {
+                scoreClass = 'score-good';
+                message = '¡Muy bien! Buen trabajo';
+                advice = 'Muy buen nivel. Repasa los ejercicios fallados y estarás perfecto.';
+            } else if (percentage >= 50) {
+                scoreClass = 'score-needs-practice';
+                message = 'Bien, pero puedes mejorar';
+                advice = 'Vas por buen camino. Practica más los tipos donde has fallado.';
+            }
+            
+            const resultsHTML = `
+                <div class="results">
+                    <h2>${message}</h2>
+                    <div class="score-display">
+                        <div class="score-circle ${scoreClass}">
+                            ${percentage}%
+                            <div class="score-label">Aciertos</div>
+                        </div>
+                    </div>
+                    
+                    <p style="max-width: 600px; margin: 20px auto; font-size: 1.1em; color: #666;">
+                        ${advice}
+                    </p>
+                    
+                    <div class="results-stats">
+                        <div class="result-stat">
+                            <div class="result-stat-value">${correctCount}</div>
+                            <div class="result-stat-label">Correctas</div>
+                        </div>
+                        <div class="result-stat">
+                            <div class="result-stat-value">${incorrectCount}</div>
+                            <div class="result-stat-label">Incorrectas</div>
+                        </div>
+                        <div class="result-stat">
+                            <div class="result-stat-value">${total}</div>
+                            <div class="result-stat-label">Total</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <button class="btn btn-check" onclick="resetExercises()" 
+                                style="margin-right: 10px;">Repetir Ejercicios</button>
+                        <button class="btn btn-hint" onclick="location.reload()">
+                            Empezar de Nuevo
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('results-container').innerHTML = resultsHTML;
+            document.getElementById('results-container').classList.remove('hidden');
+        }
+        
+        function resetExercises() {
+            currentIndex = 0;
+            correctCount = 0;
+            incorrectCount = 0;
+            checkedExercises = [];
+            document.getElementById('results-container').classList.add('hidden');
+            document.getElementById('exercise-container').classList.remove('hidden');
+            showExercise();
+        }
+        
+        // Iniciar
+        showExercise();
+        
+        // Permitir Enter para comprobar
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && e.target.id === 'user-answer' && !e.target.disabled) {
+                checkAnswer();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Tenses Mix - B1/B2 Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #fa709a;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .instructions {
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #fa709a;
+        }
+
+        .instructions h3 {
+            color: #fa709a;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .grammar-guide {
+            background: #fffbf0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #fee140;
+        }
+
+        .grammar-guide h4 {
+            color: #fa709a;
+            margin-bottom: 8px;
+        }
+
+        .grammar-guide ul {
+            margin-left: 20px;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #fa709a 0%, #fee140 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .exercise {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .exercise:hover {
+            background: #f5f5f5;
+        }
+
+        .exercise.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .exercise.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #fa709a;
+            margin-bottom: 10px;
+        }
+
+        .sentence {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            border-color: #fa709a;
+            background: #fff5f7;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option.selected {
+            border-color: #fa709a;
+            background: #fff5f7;
+        }
+
+        .option.correct-answer {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.wrong-answer {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(250, 112, 154, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff5f7;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 2em;
+            color: #fa709a;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Perfect Tenses Mix</h1>
+        <p class="subtitle">Nivel B1/B2 - 30 Ejercicios Avanzados</p>
+
+        <div class="grammar-guide">
+            <h4>📚 Guía Rápida:</h4>
+            <ul>
+                <li><strong>Present Perfect:</strong> experiencias, acciones sin tiempo específico, resultados presentes (have/has + participio)</li>
+                <li><strong>Past Simple:</strong> acciones terminadas en tiempo específico pasado</li>
+                <li><strong>Present Perfect Continuous:</strong> acciones que empezaron en el pasado y continúan o acaban de terminar (have/has been + -ing)</li>
+                <li><strong>Past Perfect Continuous:</strong> acción en progreso antes de otro momento en el pasado (had been + -ing)</li>
+            </ul>
+        </div>
+
+        <div class="instructions">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Lee cada frase cuidadosamente y fíjate en las palabras clave</li>
+                <li>Identifica si hay un <strong>tiempo específico</strong> mencionado</li>
+                <li>Mira si la acción está <strong>terminada</strong> o <strong>continúa</strong></li>
+                <li>Observa si hay <strong>dos momentos</strong> en el pasado (para Past Perfect)</li>
+                <li>Haz clic en "Comprobar Respuestas" al terminar</li>
+            </ul>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0/30</div>
+        </div>
+
+        <div id="exercises"></div>
+
+        <div class="button-container">
+            <button onclick="checkAnswers()">✓ Comprobar Respuestas</button>
+            <button class="reset-btn" onclick="resetExercises()">↺ Reiniciar</button>
+        </div>
+
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            { 
+                sentence: "I ___ to Japan three times. It's an amazing country!", 
+                options: ["went", "have been", "have been going", "had been"],
+                answer: 1, 
+                explanation: "Experiencia de vida sin tiempo específico → Present Perfect" 
+            },
+            { 
+                sentence: "She ___ in London in 2015 for six months.", 
+                options: ["lived", "has lived", "has been living", "had been living"],
+                answer: 0, 
+                explanation: "Acción terminada en tiempo específico (2015) → Past Simple" 
+            },
+            { 
+                sentence: "They ___ for three hours. They're exhausted!", 
+                options: ["ran", "have run", "have been running", "had been running"],
+                answer: 2, 
+                explanation: "Acción continua hasta ahora con resultado visible (exhaustos) → Present Perfect Continuous" 
+            },
+            { 
+                sentence: "I ___ him since we were at school together.", 
+                options: ["knew", "have known", "have been knowing", "had known"],
+                answer: 1, 
+                explanation: "Estado desde un punto en el pasado hasta ahora (since) → Present Perfect" 
+            },
+            { 
+                sentence: "When I arrived, they ___ for two hours already.", 
+                options: ["waited", "have waited", "have been waiting", "had been waiting"],
+                answer: 3, 
+                explanation: "Acción en progreso antes de otro momento pasado (cuando llegué) → Past Perfect Continuous" 
+            },
+            { 
+                sentence: "He ___ his homework yet. He needs more time.", 
+                options: ["didn't finish", "hasn't finished", "hasn't been finishing", "hadn't finished"],
+                answer: 1, 
+                explanation: "Acción no completada con relevancia presente (yet) → Present Perfect negativo" 
+            },
+            { 
+                sentence: "I ___ that movie last weekend. It was great!", 
+                options: ["saw", "have seen", "have been seeing", "had seen"],
+                answer: 0, 
+                explanation: "Tiempo específico mencionado (last weekend) → Past Simple" 
+            },
+            { 
+                sentence: "How long ___ English?", 
+                options: ["do you study", "have you studied", "have you been studying", "did you study"],
+                answer: 2, 
+                explanation: "Pregunta sobre duración de acción continua hasta ahora → Present Perfect Continuous" 
+            },
+            { 
+                sentence: "She was tired because she ___ all night.", 
+                options: ["worked", "has worked", "has been working", "had been working"],
+                answer: 3, 
+                explanation: "Explicación de estado pasado (was tired) con acción anterior → Past Perfect Continuous" 
+            },
+            { 
+                sentence: "___ this book? It's really interesting.", 
+                options: ["Did you read", "Have you read", "Have you been reading", "Had you read"],
+                answer: 1, 
+                explanation: "Pregunta sobre experiencia sin tiempo específico → Present Perfect" 
+            },
+            { 
+                sentence: "I'm so tired. I ___ since 6 am this morning.", 
+                options: ["worked", "have worked", "have been working", "had been working"],
+                answer: 2, 
+                explanation: "Acción continua desde punto específico hasta ahora → Present Perfect Continuous" 
+            },
+            { 
+                sentence: "We ___ in Paris for five years, but now we live in Madrid.", 
+                options: ["lived", "have lived", "have been living", "had lived"],
+                answer: 0, 
+                explanation: "Periodo terminado en el pasado (now we live elsewhere) → Past Simple" 
+            },
+            { 
+                sentence: "She ___ three emails already this morning.", 
+                options: ["wrote", "has written", "has been writing", "had written"],
+                answer: 1, 
+                explanation: "Acción completada en periodo no terminado (this morning + already) → Present Perfect" 
+            },
+            { 
+                sentence: "The ground was wet because it ___.", 
+                options: ["rained", "has rained", "has been raining", "had been raining"],
+                answer: 3, 
+                explanation: "Explicación de situación pasada (ground was wet) → Past Perfect Continuous" 
+            },
+            { 
+                sentence: "I ___ never ___ such a beautiful sunset!", 
+                options: ["did / see", "have / seen", "have / been seeing", "had / seen"],
+                answer: 1, 
+                explanation: "Experiencia de vida (never) → Present Perfect" 
+            },
+            { 
+                sentence: "When did you ___ your keys?", 
+                options: ["lose", "have lost", "have been losing", "had lost"],
+                answer: 0, 
+                explanation: "Pregunta con 'When' pide tiempo específico → Past Simple" 
+            },
+            { 
+                sentence: "He looks tired. He ___ in the garden all day.", 
+                options: ["worked", "has worked", "has been working", "had been working"],
+                answer: 2, 
+                explanation: "Resultado visible ahora (looks tired) + duración → Present Perfect Continuous" 
+            },
+            { 
+                sentence: "They ___ married for 20 years when they decided to divorce.", 
+                options: ["were", "have been", "have been being", "had been"],
+                answer: 3, 
+                explanation: "Estado completado antes de otro momento pasado (decided) → Past Perfect" 
+            },
+            { 
+                sentence: "I ___ my cousin yesterday. We had coffee together.", 
+                options: ["met", "have met", "have been meeting", "had met"],
+                answer: 0, 
+                explanation: "Tiempo específico (yesterday) → Past Simple" 
+            },
+            { 
+                sentence: "Sorry, I'm late. How long ___?", 
+                options: ["do you wait", "have you waited", "have you been waiting", "did you wait"],
+                answer: 2, 
+                explanation: "Pregunta sobre duración hasta ahora → Present Perfect Continuous" 
+            },
+            { 
+                sentence: "She ___ four cups of coffee this morning. That's too much!", 
+                options: ["drank", "has drunk", "has been drinking", "had drunk"],
+                answer: 1, 
+                explanation: "Periodo de tiempo no terminado (this morning) + número específico → Present Perfect" 
+            },
+            { 
+                sentence: "I ___ that restaurant many times. The food is always excellent.", 
+                options: ["visited", "have visited", "have been visiting", "had visited"],
+                answer: 1, 
+                explanation: "Experiencia repetida hasta ahora (many times) → Present Perfect" 
+            },
+            { 
+                sentence: "The students were exhausted. They ___ for the exam for weeks.", 
+                options: ["studied", "have studied", "have been studying", "had been studying"],
+                answer: 3, 
+                explanation: "Explicación de estado pasado (were exhausted) → Past Perfect Continuous" 
+            },
+            { 
+                sentence: "I ___ my phone! I can't find it anywhere!", 
+                options: ["lost", "have lost", "have been losing", "had lost"],
+                answer: 1, 
+                explanation: "Acción reciente con resultado presente (no phone now) → Present Perfect" 
+            },
+            { 
+                sentence: "Shakespeare ___ in 1616.", 
+                options: ["died", "has died", "has been dying", "had died"],
+                answer: 0, 
+                explanation: "Hecho histórico con fecha específica → Past Simple" 
+            },
+            { 
+                sentence: "Your hands are dirty! What ___?", 
+                options: ["did you do", "have you done", "have you been doing", "had you done"],
+                answer: 2, 
+                explanation: "Pregunta sobre actividad reciente con evidencia visible → Present Perfect Continuous" 
+            },
+            { 
+                sentence: "By the time the police arrived, the thieves ___.", 
+                options: ["escaped", "have escaped", "have been escaping", "had escaped"],
+                answer: 3, 
+                explanation: "Acción completada antes de otra pasada (police arrived) → Past Perfect" 
+            },
+            { 
+                sentence: "I ___ tennis since I was a child.", 
+                options: ["played", "have played", "have been playing", "had played"],
+                answer: 2, 
+                explanation: "Actividad continua desde el pasado hasta ahora (since) → Present Perfect Continuous" 
+            },
+            { 
+                sentence: "We ___ our new house last month. We're very happy with it.", 
+                options: ["bought", "have bought", "have been buying", "had bought"],
+                answer: 0, 
+                explanation: "Tiempo específico (last month) → Past Simple" 
+            },
+            { 
+                sentence: "She was angry because I ___ her birthday.", 
+                options: ["forgot", "have forgotten", "have been forgetting", "had forgotten"],
+                answer: 3, 
+                explanation: "Explicación de emoción pasada (was angry) → Past Perfect" 
+            }
+        ];
+
+        let answersChecked = false;
+
+        function createExercises() {
+            const container = document.getElementById('exercises');
+            exercises.forEach((ex, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise';
+                div.id = `ex${index}`;
+                
+                let optionsHTML = '';
+                ex.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <label class="option" id="option${index}_${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}" onchange="selectOption(${index}, ${optIndex})">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="exercise-number">Ejercicio ${index + 1}</div>
+                    <div class="sentence">${ex.sentence}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(exerciseIndex, optionIndex) {
+            // Remove selected class from all options in this exercise
+            exercises[exerciseIndex].options.forEach((_, i) => {
+                const optionLabel = document.getElementById(`option${exerciseIndex}_${i}`);
+                optionLabel.classList.remove('selected');
+            });
+            
+            // Add selected class to chosen option
+            const selectedOption = document.getElementById(`option${exerciseIndex}_${optionIndex}`);
+            selectedOption.classList.add('selected');
+        }
+
+        function checkAnswers() {
+            answersChecked = true;
+            let correct = 0;
+            const total = exercises.length;
+
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                const selectedRadio = document.querySelector(`input[name="q${index}"]:checked`);
+                
+                if (selectedRadio) {
+                    const userAnswer = parseInt(selectedRadio.value);
+                    const isCorrect = (userAnswer === ex.answer);
+
+                    // Highlight all options
+                    ex.options.forEach((_, optIndex) => {
+                        const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                        optionLabel.classList.remove('selected');
+                        
+                        if (optIndex === ex.answer) {
+                            optionLabel.classList.add('correct-answer');
+                        } else if (optIndex === userAnswer && !isCorrect) {
+                            optionLabel.classList.add('wrong-answer');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correct++;
+                        exerciseDiv.classList.remove('incorrect');
+                        exerciseDiv.classList.add('correct');
+                        feedbackDiv.className = 'feedback correct show';
+                        feedbackDiv.innerHTML = `✓ ¡Correcto! ${ex.explanation}`;
+                    } else {
+                        exerciseDiv.classList.remove('correct');
+                        exerciseDiv.classList.add('incorrect');
+                        feedbackDiv.className = 'feedback incorrect show';
+                        feedbackDiv.innerHTML = `✗ Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    }
+                } else {
+                    // No answer selected
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    feedbackDiv.innerHTML = `✗ No has seleccionado ninguna opción. Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    
+                    // Highlight correct answer
+                    const correctOption = document.getElementById(`option${index}_${ex.answer}`);
+                    correctOption.classList.add('correct-answer');
+                }
+            });
+
+            updateProgress(correct, total);
+            showScore(correct, total);
+            
+            // Disable all radio buttons after checking
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateProgress(correct, total) {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (correct / total) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${correct}/${total}`;
+        }
+
+        function showScore(correct, total) {
+            const scoreDiv = document.getElementById('score');
+            const percentage = Math.round((correct / total) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = '¡Excelente trabajo!';
+                emoji = '🌟';
+            } else if (percentage >= 75) {
+                message = '¡Muy bien!';
+                emoji = '👏';
+            } else if (percentage >= 60) {
+                message = '¡Buen intento!';
+                emoji = '👍';
+            } else {
+                message = 'Sigue practicando';
+                emoji = '💪';
+            }
+
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 10px;">${emoji}</div>
+                <div>${message}</div>
+                <div class="score-number">${correct}/${total}</div>
+                <div style="margin-top: 10px; color: #666;">${percentage}% correcto</div>
+            `;
+            scoreDiv.classList.add('show');
+        }
+
+        function resetExercises() {
+            answersChecked = false;
+            
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                
+                exerciseDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.classList.remove('show');
+                
+                // Reset all radio buttons and option styles
+                ex.options.forEach((_, optIndex) => {
+                    const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                    optionLabel.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    const radio = document.querySelector(`input[name="q${index}"][value="${optIndex}"]`);
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    }
+                });
+            });
+
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.classList.remove('show');
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0/30';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize exercises on page load
+        createExercises();
+    </script>
+</body>
+</html>

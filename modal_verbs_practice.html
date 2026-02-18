@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Verbs Mix - B1/B2 Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #66a6ff;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .instructions {
+            background: #e6f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #66a6ff;
+        }
+
+        .instructions h3 {
+            color: #66a6ff;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .grammar-guide {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffa940;
+        }
+
+        .grammar-guide h4 {
+            color: #66a6ff;
+            margin-bottom: 10px;
+        }
+
+        .modal-group {
+            margin: 10px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .modal-group strong {
+            color: #66a6ff;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #89f7fe 0%, #66a6ff 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .exercise {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .exercise:hover {
+            background: #f5f5f5;
+        }
+
+        .exercise.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .exercise.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #66a6ff;
+            margin-bottom: 10px;
+        }
+
+        .sentence {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            border-color: #66a6ff;
+            background: #e6f7ff;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option.selected {
+            border-color: #66a6ff;
+            background: #e6f7ff;
+        }
+
+        .option.correct-answer {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.wrong-answer {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 166, 255, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            padding: 20px;
+            background: #e6f7ff;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 2em;
+            color: #66a6ff;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Modal Verbs Mix</h1>
+        <p class="subtitle">Nivel B1/B2 - 30 Ejercicios de Modales</p>
+
+        <div class="grammar-guide">
+            <h4>📚 Guía de Modal Verbs:</h4>
+            <div class="modal-group">
+                <strong>Habilidad:</strong> can, could, be able to
+            </div>
+            <div class="modal-group">
+                <strong>Posibilidad:</strong> may, might, could
+            </div>
+            <div class="modal-group">
+                <strong>Obligación:</strong> must, have to, need to
+            </div>
+            <div class="modal-group">
+                <strong>No obligación:</strong> needn't, don't have to
+            </div>
+            <div class="modal-group">
+                <strong>Consejo:</strong> should, ought to
+            </div>
+            <div class="modal-group">
+                <strong>Deducción pasada:</strong> must have, can't have, may/might have, should have
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Identifica qué expresa la frase: habilidad, posibilidad, obligación, consejo, etc.</li>
+                <li><strong>Modales perfectos</strong> (must have, should have, etc.) se usan para el pasado</li>
+                <li><strong>have to</strong> expresa obligación externa, <strong>must</strong> obligación personal</li>
+                <li><strong>needn't / don't have to</strong> = no es necesario (pero puedes)</li>
+                <li><strong>mustn't</strong> = prohibición (no debes)</li>
+                <li>Haz clic en "Comprobar Respuestas" al terminar</li>
+            </ul>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0/30</div>
+        </div>
+
+        <div id="exercises"></div>
+
+        <div class="button-container">
+            <button onclick="checkAnswers()">✓ Comprobar Respuestas</button>
+            <button class="reset-btn" onclick="resetExercises()">↺ Reiniciar</button>
+        </div>
+
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            { 
+                sentence: "I ___ swim when I was five years old.", 
+                options: ["can", "could", "must", "should"],
+                answer: 1, 
+                explanation: "Habilidad en el pasado → COULD" 
+            },
+            { 
+                sentence: "You ___ wear a seatbelt. It's the law.", 
+                options: ["can", "might", "must", "should"],
+                answer: 2, 
+                explanation: "Obligación legal → MUST / HAVE TO" 
+            },
+            { 
+                sentence: "She ___ be at home. I saw her car outside.", 
+                options: ["can", "might", "must", "should"],
+                answer: 2, 
+                explanation: "Deducción lógica (estoy seguro) → MUST" 
+            },
+            { 
+                sentence: "You ___ eat so much chocolate. It's not healthy.", 
+                options: ["couldn't", "shouldn't", "mustn't", "needn't"],
+                answer: 1, 
+                explanation: "Consejo negativo → SHOULDN'T" 
+            },
+            { 
+                sentence: "I ___ speak three languages fluently.", 
+                options: ["can", "must", "should", "ought to"],
+                answer: 0, 
+                explanation: "Habilidad presente → CAN" 
+            },
+            { 
+                sentence: "It ___ rain later. The sky looks cloudy.", 
+                options: ["must", "might", "should", "has to"],
+                answer: 1, 
+                explanation: "Posibilidad (no estoy seguro) → MIGHT / MAY / COULD" 
+            },
+            { 
+                sentence: "You ___ come to the party if you don't want to.", 
+                options: ["mustn't", "can't", "don't have to", "shouldn't"],
+                answer: 2, 
+                explanation: "No obligación (es opcional) → DON'T HAVE TO / NEEDN'T" 
+            },
+            { 
+                sentence: "She ___ have passed the exam. She studied really hard.", 
+                options: ["must", "should", "might", "can"],
+                answer: 1, 
+                explanation: "Expectativa lógica sobre el pasado → SHOULD HAVE" 
+            },
+            { 
+                sentence: "I ___ to wear a uniform at work. It's company policy.", 
+                options: ["can", "might", "have", "should"],
+                answer: 2, 
+                explanation: "Obligación externa (regla de la empresa) → HAVE TO" 
+            },
+            { 
+                sentence: "You ___ touch that! It's very hot!", 
+                options: ["don't have to", "mustn't", "needn't", "shouldn't"],
+                answer: 1, 
+                explanation: "Prohibición fuerte → MUSTN'T" 
+            },
+            { 
+                sentence: "He ___ be Spanish. He speaks perfect Spanish.", 
+                options: ["might", "must", "should", "can"],
+                answer: 1, 
+                explanation: "Deducción fuerte (casi seguro) → MUST" 
+            },
+            { 
+                sentence: "I ___ run very fast when I was younger.", 
+                options: ["can", "could", "must", "should"],
+                answer: 1, 
+                explanation: "Habilidad en el pasado → COULD / WAS ABLE TO" 
+            },
+            { 
+                sentence: "You ___ to see a doctor about that cough.", 
+                options: ["must", "might", "ought", "can"],
+                answer: 2, 
+                explanation: "Consejo fuerte → OUGHT TO / SHOULD" 
+            },
+            { 
+                sentence: "They ___ have arrived by now. The flight landed an hour ago.", 
+                options: ["can", "must", "might", "ought"],
+                answer: 1, 
+                explanation: "Deducción lógica sobre el pasado → MUST HAVE" 
+            },
+            { 
+                sentence: "You ___ park here. It's a no-parking zone.", 
+                options: ["don't have to", "mustn't", "needn't", "shouldn't"],
+                answer: 1, 
+                explanation: "Prohibición → MUSTN'T / CAN'T" 
+            },
+            { 
+                sentence: "I ___ to finish this report by tomorrow.", 
+                options: ["can", "must", "need", "ought"],
+                answer: 2, 
+                explanation: "Necesidad/obligación → NEED TO / HAVE TO" 
+            },
+            { 
+                sentence: "She ___ be tired. She's been working all day.", 
+                options: ["might", "must", "should", "can"],
+                answer: 1, 
+                explanation: "Deducción lógica (presente) → MUST" 
+            },
+            { 
+                sentence: "We ___ leave early tomorrow, but we're not sure yet.", 
+                options: ["must", "might", "should", "have to"],
+                answer: 1, 
+                explanation: "Posibilidad incierta → MIGHT / MAY" 
+            },
+            { 
+                sentence: "You ___ have told me! I would have helped you.", 
+                options: ["must", "should", "can", "might"],
+                answer: 1, 
+                explanation: "Crítica/arrepentimiento sobre el pasado → SHOULD HAVE" 
+            },
+            { 
+                sentence: "I ___ speak English well enough to pass the exam.", 
+                options: ["can", "must", "should", "have to"],
+                answer: 0, 
+                explanation: "Habilidad suficiente → CAN / AM ABLE TO" 
+            },
+            { 
+                sentence: "You ___ pay the rent by the first of the month.", 
+                options: ["can", "might", "must", "ought"],
+                answer: 2, 
+                explanation: "Obligación (regla de contrato) → MUST / HAVE TO" 
+            },
+            { 
+                sentence: "He ___ have been at the party. I didn't see him.", 
+                options: ["must", "can't", "should", "might"],
+                answer: 1, 
+                explanation: "Deducción negativa sobre el pasado → CAN'T HAVE / COULDN'T HAVE" 
+            },
+            { 
+                sentence: "Children ___ play in the street. It's dangerous.", 
+                options: ["don't have to", "needn't", "mustn't", "might not"],
+                answer: 2, 
+                explanation: "Prohibición por seguridad → MUSTN'T" 
+            },
+            { 
+                sentence: "I ___ to get up early on Sundays. I can sleep in.", 
+                options: ["mustn't", "can't", "don't have to", "shouldn't"],
+                answer: 2, 
+                explanation: "No obligación (es mi elección) → DON'T HAVE TO / NEEDN'T" 
+            },
+            { 
+                sentence: "She ___ be at the library. She sometimes studies there.", 
+                options: ["must", "might", "should", "has to"],
+                answer: 1, 
+                explanation: "Posibilidad (no estoy seguro) → MIGHT / MAY / COULD" 
+            },
+            { 
+                sentence: "You ___ try this restaurant. The food is amazing!", 
+                options: ["must", "might", "can", "have to"],
+                answer: 0, 
+                explanation: "Recomendación fuerte → MUST / SHOULD" 
+            },
+            { 
+                sentence: "They ___ have forgotten about the meeting. Nobody came.", 
+                options: ["should", "must", "can", "ought"],
+                answer: 1, 
+                explanation: "Deducción lógica sobre el pasado → MUST HAVE" 
+            },
+            { 
+                sentence: "I ___ finish my homework before I go out.", 
+                options: ["can", "might", "have to", "ought"],
+                answer: 2, 
+                explanation: "Obligación (regla/necesidad) → HAVE TO / MUST" 
+            },
+            { 
+                sentence: "You ___ be joking! That's impossible!", 
+                options: ["might", "must", "should", "can"],
+                answer: 1, 
+                explanation: "Deducción con certeza → MUST" 
+            },
+            { 
+                sentence: "We ___ have taken the earlier train. Now we're late.", 
+                options: ["must", "should", "might", "can"],
+                answer: 1, 
+                explanation: "Arrepentimiento/crítica sobre decisión pasada → SHOULD HAVE" 
+            }
+        ];
+
+        let answersChecked = false;
+
+        function createExercises() {
+            const container = document.getElementById('exercises');
+            exercises.forEach((ex, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise';
+                div.id = `ex${index}`;
+                
+                let optionsHTML = '';
+                ex.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <label class="option" id="option${index}_${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}" onchange="selectOption(${index}, ${optIndex})">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="exercise-number">Ejercicio ${index + 1}</div>
+                    <div class="sentence">${ex.sentence}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(exerciseIndex, optionIndex) {
+            // Remove selected class from all options in this exercise
+            exercises[exerciseIndex].options.forEach((_, i) => {
+                const optionLabel = document.getElementById(`option${exerciseIndex}_${i}`);
+                optionLabel.classList.remove('selected');
+            });
+            
+            // Add selected class to chosen option
+            const selectedOption = document.getElementById(`option${exerciseIndex}_${optionIndex}`);
+            selectedOption.classList.add('selected');
+        }
+
+        function checkAnswers() {
+            answersChecked = true;
+            let correct = 0;
+            const total = exercises.length;
+
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                const selectedRadio = document.querySelector(`input[name="q${index}"]:checked`);
+                
+                if (selectedRadio) {
+                    const userAnswer = parseInt(selectedRadio.value);
+                    const isCorrect = (userAnswer === ex.answer);
+
+                    // Highlight all options
+                    ex.options.forEach((_, optIndex) => {
+                        const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                        optionLabel.classList.remove('selected');
+                        
+                        if (optIndex === ex.answer) {
+                            optionLabel.classList.add('correct-answer');
+                        } else if (optIndex === userAnswer && !isCorrect) {
+                            optionLabel.classList.add('wrong-answer');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correct++;
+                        exerciseDiv.classList.remove('incorrect');
+                        exerciseDiv.classList.add('correct');
+                        feedbackDiv.className = 'feedback correct show';
+                        feedbackDiv.innerHTML = `✓ ¡Correcto! ${ex.explanation}`;
+                    } else {
+                        exerciseDiv.classList.remove('correct');
+                        exerciseDiv.classList.add('incorrect');
+                        feedbackDiv.className = 'feedback incorrect show';
+                        feedbackDiv.innerHTML = `✗ Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    }
+                } else {
+                    // No answer selected
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    feedbackDiv.innerHTML = `✗ No has seleccionado ninguna opción. Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    
+                    // Highlight correct answer
+                    const correctOption = document.getElementById(`option${index}_${ex.answer}`);
+                    correctOption.classList.add('correct-answer');
+                }
+            });
+
+            updateProgress(correct, total);
+            showScore(correct, total);
+            
+            // Disable all radio buttons after checking
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateProgress(correct, total) {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (correct / total) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${correct}/${total}`;
+        }
+
+        function showScore(correct, total) {
+            const scoreDiv = document.getElementById('score');
+            const percentage = Math.round((correct / total) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = '¡Excelente trabajo!';
+                emoji = '🌟';
+            } else if (percentage >= 75) {
+                message = '¡Muy bien!';
+                emoji = '👏';
+            } else if (percentage >= 60) {
+                message = '¡Buen intento!';
+                emoji = '👍';
+            } else {
+                message = 'Sigue practicando';
+                emoji = '💪';
+            }
+
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 10px;">${emoji}</div>
+                <div>${message}</div>
+                <div class="score-number">${correct}/${total}</div>
+                <div style="margin-top: 10px; color: #666;">${percentage}% correcto</div>
+            `;
+            scoreDiv.classList.add('show');
+        }
+
+        function resetExercises() {
+            answersChecked = false;
+            
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                
+                exerciseDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.classList.remove('show');
+                
+                // Reset all radio buttons and option styles
+                ex.options.forEach((_, optIndex) => {
+                    const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                    optionLabel.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    const radio = document.querySelector(`input[name="q${index}"][value="${optIndex}"]`);
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    }
+                });
+            });
+
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.classList.remove('show');
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0/30';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize exercises on page load
+        createExercises();
+    </script>
+</body>
+</html>

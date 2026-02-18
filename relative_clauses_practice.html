@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relative Clauses - B1/B2 Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8e44ad 0%, #3498db 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #8e44ad;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .instructions {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #8e44ad;
+        }
+
+        .instructions h3 {
+            color: #8e44ad;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .grammar-guide {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        .grammar-guide h4 {
+            color: #8e44ad;
+            margin-bottom: 10px;
+        }
+
+        .pronoun-type {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .pronoun-type strong {
+            color: #8e44ad;
+        }
+
+        .example {
+            font-style: italic;
+            color: #666;
+            margin-left: 10px;
+            font-size: 0.85em;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #8e44ad 0%, #3498db 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .exercise {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .exercise:hover {
+            background: #f5f5f5;
+        }
+
+        .exercise.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .exercise.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #8e44ad;
+            margin-bottom: 10px;
+        }
+
+        .sentence {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .blank {
+            color: #8e44ad;
+            font-weight: bold;
+            text-decoration: underline;
+            padding: 0 5px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .option:hover {
+            border-color: #8e44ad;
+            background: #f3e5f5;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+
+        .option.selected {
+            border-color: #8e44ad;
+            background: #f3e5f5;
+        }
+
+        .option.correct-answer {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.wrong-answer {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #8e44ad 0%, #3498db 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(142, 68, 173, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f3e5f5;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 2em;
+            color: #8e44ad;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .options {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Relative Clauses</h1>
+        <p class="subtitle">Nivel B1/B2 - 30 Ejercicios con Pronombres Relativos</p>
+
+        <div class="grammar-guide">
+            <h4>📚 Guía de Pronombres Relativos:</h4>
+            <div class="pronoun-type">
+                <strong>WHO:</strong> Para personas (sujeto u objeto)
+                <div class="example">The woman who lives next door is a teacher.</div>
+            </div>
+            <div class="pronoun-type">
+                <strong>WHICH:</strong> Para cosas/animales
+                <div class="example">The book which I bought is interesting.</div>
+            </div>
+            <div class="pronoun-type">
+                <strong>THAT:</strong> Para personas o cosas (más informal)
+                <div class="example">The car that I drive is old.</div>
+            </div>
+            <div class="pronoun-type">
+                <strong>WHOSE:</strong> Para posesión
+                <div class="example">The man whose car was stolen called the police.</div>
+            </div>
+            <div class="pronoun-type">
+                <strong>WHERE:</strong> Para lugares
+                <div class="example">That's the hotel where we stayed.</div>
+            </div>
+            <div class="pronoun-type">
+                <strong>WHEN:</strong> Para tiempo
+                <div class="example">I remember the day when we met.</div>
+            </div>
+            <div class="pronoun-type">
+                <strong>WHY:</strong> Para razones (con "reason")
+                <div class="example">That's the reason why I left.</div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Completa cada frase con el <strong>pronombre relativo correcto</strong></li>
+                <li><strong>WHO</strong> se usa solo para personas</li>
+                <li><strong>WHICH</strong> se usa solo para cosas</li>
+                <li><strong>THAT</strong> se puede usar para personas O cosas</li>
+                <li><strong>WHOSE</strong> indica posesión</li>
+                <li><strong>WHERE, WHEN, WHY</strong> se usan para lugar, tiempo y razón</li>
+                <li>Haz clic en "Comprobar Respuestas" al terminar</li>
+            </ul>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0/30</div>
+        </div>
+
+        <div id="exercises"></div>
+
+        <div class="button-container">
+            <button onclick="checkAnswers()">✓ Comprobar Respuestas</button>
+            <button class="reset-btn" onclick="resetExercises()">↺ Reiniciar</button>
+        </div>
+
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            { 
+                sentence: "The woman ___ lives next door is a doctor.", 
+                options: ["who", "which", "where", "whose"],
+                answer: 0, 
+                explanation: "Persona como sujeto → WHO" 
+            },
+            { 
+                sentence: "I bought a book ___ was really interesting.", 
+                options: ["who", "which", "where", "when"],
+                answer: 1, 
+                explanation: "Cosa como sujeto → WHICH" 
+            },
+            { 
+                sentence: "That's the restaurant ___ we had dinner last night.", 
+                options: ["which", "who", "where", "whose"],
+                answer: 2, 
+                explanation: "Lugar → WHERE" 
+            },
+            { 
+                sentence: "The man ___ car was stolen called the police.", 
+                options: ["who", "whose", "which", "that"],
+                answer: 1, 
+                explanation: "Posesión (su coche) → WHOSE" 
+            },
+            { 
+                sentence: "Do you remember the day ___ we first met?", 
+                options: ["which", "where", "when", "whose"],
+                answer: 2, 
+                explanation: "Tiempo/fecha → WHEN" 
+            },
+            { 
+                sentence: "That's the reason ___ I didn't come to the party.", 
+                options: ["which", "who", "why", "where"],
+                answer: 2, 
+                explanation: "Razón → WHY" 
+            },
+            { 
+                sentence: "The laptop ___ I use for work is very fast.", 
+                options: ["who", "which", "where", "whose"],
+                answer: 1, 
+                explanation: "Cosa como objeto → WHICH (también THAT es correcto)" 
+            },
+            { 
+                sentence: "She's the teacher ___ helped me pass the exam.", 
+                options: ["who", "which", "whose", "where"],
+                answer: 0, 
+                explanation: "Persona como sujeto → WHO" 
+            },
+            { 
+                sentence: "This is the house ___ I grew up.", 
+                options: ["which", "who", "where", "when"],
+                answer: 2, 
+                explanation: "Lugar → WHERE" 
+            },
+            { 
+                sentence: "I have a friend ___ brother is famous.", 
+                options: ["who", "whose", "which", "that"],
+                answer: 1, 
+                explanation: "Posesión (su hermano) → WHOSE" 
+            },
+            { 
+                sentence: "The movie ___ we watched last night was amazing.", 
+                options: ["who", "which", "whose", "where"],
+                answer: 1, 
+                explanation: "Cosa como objeto → WHICH" 
+            },
+            { 
+                sentence: "That was the year ___ I graduated from university.", 
+                options: ["which", "who", "when", "where"],
+                answer: 2, 
+                explanation: "Tiempo/año → WHEN" 
+            },
+            { 
+                sentence: "The dog ___ barks all night lives next door.", 
+                options: ["who", "which", "where", "whose"],
+                answer: 1, 
+                explanation: "Animal como sujeto → WHICH (también THAT)" 
+            },
+            { 
+                sentence: "People ___ exercise regularly are usually healthier.", 
+                options: ["who", "which", "whose", "where"],
+                answer: 0, 
+                explanation: "Personas como sujeto → WHO" 
+            },
+            { 
+                sentence: "That's the hotel ___ we stayed on our honeymoon.", 
+                options: ["which", "who", "where", "when"],
+                answer: 2, 
+                explanation: "Lugar → WHERE" 
+            },
+            { 
+                sentence: "The girl ___ father is a pilot wants to be a pilot too.", 
+                options: ["who", "whose", "which", "that"],
+                answer: 1, 
+                explanation: "Posesión (su padre) → WHOSE" 
+            },
+            { 
+                sentence: "I need to find a job ___ pays well.", 
+                options: ["who", "which", "where", "whose"],
+                answer: 1, 
+                explanation: "Cosa como sujeto → WHICH (también THAT)" 
+            },
+            { 
+                sentence: "Do you know anyone ___ speaks Japanese?", 
+                options: ["who", "which", "whose", "where"],
+                answer: 0, 
+                explanation: "Persona como sujeto → WHO" 
+            },
+            { 
+                sentence: "Summer is the season ___ I prefer.", 
+                options: ["who", "which", "whose", "where"],
+                answer: 1, 
+                explanation: "Cosa como objeto → WHICH" 
+            },
+            { 
+                sentence: "That's the city ___ I was born.", 
+                options: ["which", "who", "where", "whose"],
+                answer: 2, 
+                explanation: "Lugar → WHERE" 
+            },
+            { 
+                sentence: "She has a son ___ wife is an actress.", 
+                options: ["who", "whose", "which", "that"],
+                answer: 1, 
+                explanation: "Posesión (su esposa) → WHOSE" 
+            },
+            { 
+                sentence: "The advice ___ you gave me was very helpful.", 
+                options: ["who", "which", "whose", "where"],
+                answer: 1, 
+                explanation: "Cosa como objeto → WHICH (también THAT)" 
+            },
+            { 
+                sentence: "I'll never forget the moment ___ I heard the news.", 
+                options: ["which", "who", "when", "where"],
+                answer: 2, 
+                explanation: "Momento/tiempo → WHEN" 
+            },
+            { 
+                sentence: "The students ___ study hard usually get good grades.", 
+                options: ["who", "which", "whose", "where"],
+                answer: 0, 
+                explanation: "Personas como sujeto → WHO" 
+            },
+            { 
+                sentence: "This is the park ___ we used to play as children.", 
+                options: ["which", "who", "where", "whose"],
+                answer: 2, 
+                explanation: "Lugar → WHERE" 
+            },
+            { 
+                sentence: "The boy ___ bicycle was stolen is very upset.", 
+                options: ["who", "whose", "which", "that"],
+                answer: 1, 
+                explanation: "Posesión (su bicicleta) → WHOSE" 
+            },
+            { 
+                sentence: "Everything ___ you told me was true.", 
+                options: ["who", "which", "whose", "where"],
+                answer: 1, 
+                explanation: "Cosa → WHICH (también THAT)" 
+            },
+            { 
+                sentence: "Monday is the day ___ most people don't like.", 
+                options: ["which", "who", "whose", "where"],
+                answer: 0, 
+                explanation: "Cosa como objeto → WHICH (también THAT)" 
+            },
+            { 
+                sentence: "The woman ___ I met yesterday is my new boss.", 
+                options: ["who", "which", "whose", "where"],
+                answer: 0, 
+                explanation: "Persona como objeto → WHO (también THAT)" 
+            },
+            { 
+                sentence: "That's the library ___ I study every day.", 
+                options: ["which", "who", "where", "whose"],
+                answer: 2, 
+                explanation: "Lugar → WHERE" 
+            }
+        ];
+
+        let answersChecked = false;
+
+        function createExercises() {
+            const container = document.getElementById('exercises');
+            exercises.forEach((ex, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise';
+                div.id = `ex${index}`;
+                
+                let optionsHTML = '';
+                ex.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <label class="option" id="option${index}_${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}" onchange="selectOption(${index}, ${optIndex})">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                const sentenceParts = ex.sentence.split('___');
+                const sentenceHTML = `${sentenceParts[0]}<span class="blank">___</span>${sentenceParts[1]}`;
+
+                div.innerHTML = `
+                    <div class="exercise-number">Ejercicio ${index + 1}</div>
+                    <div class="sentence">${sentenceHTML}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(exerciseIndex, optionIndex) {
+            // Remove selected class from all options in this exercise
+            exercises[exerciseIndex].options.forEach((_, i) => {
+                const optionLabel = document.getElementById(`option${exerciseIndex}_${i}`);
+                optionLabel.classList.remove('selected');
+            });
+            
+            // Add selected class to chosen option
+            const selectedOption = document.getElementById(`option${exerciseIndex}_${optionIndex}`);
+            selectedOption.classList.add('selected');
+        }
+
+        function checkAnswers() {
+            answersChecked = true;
+            let correct = 0;
+            const total = exercises.length;
+
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                const selectedRadio = document.querySelector(`input[name="q${index}"]:checked`);
+                
+                if (selectedRadio) {
+                    const userAnswer = parseInt(selectedRadio.value);
+                    const isCorrect = (userAnswer === ex.answer);
+
+                    // Highlight all options
+                    ex.options.forEach((_, optIndex) => {
+                        const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                        optionLabel.classList.remove('selected');
+                        
+                        if (optIndex === ex.answer) {
+                            optionLabel.classList.add('correct-answer');
+                        } else if (optIndex === userAnswer && !isCorrect) {
+                            optionLabel.classList.add('wrong-answer');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correct++;
+                        exerciseDiv.classList.remove('incorrect');
+                        exerciseDiv.classList.add('correct');
+                        feedbackDiv.className = 'feedback correct show';
+                        feedbackDiv.innerHTML = `✓ ¡Correcto! ${ex.explanation}`;
+                    } else {
+                        exerciseDiv.classList.remove('correct');
+                        exerciseDiv.classList.add('incorrect');
+                        feedbackDiv.className = 'feedback incorrect show';
+                        feedbackDiv.innerHTML = `✗ Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    }
+                } else {
+                    // No answer selected
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    feedbackDiv.innerHTML = `✗ No has seleccionado ninguna opción. Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    
+                    // Highlight correct answer
+                    const correctOption = document.getElementById(`option${index}_${ex.answer}`);
+                    correctOption.classList.add('correct-answer');
+                }
+            });
+
+            updateProgress(correct, total);
+            showScore(correct, total);
+            
+            // Disable all radio buttons after checking
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateProgress(correct, total) {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (correct / total) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${correct}/${total}`;
+        }
+
+        function showScore(correct, total) {
+            const scoreDiv = document.getElementById('score');
+            const percentage = Math.round((correct / total) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = '¡Excelente trabajo!';
+                emoji = '🌟';
+            } else if (percentage >= 75) {
+                message = '¡Muy bien!';
+                emoji = '👏';
+            } else if (percentage >= 60) {
+                message = '¡Buen intento!';
+                emoji = '👍';
+            } else {
+                message = 'Sigue practicando';
+                emoji = '💪';
+            }
+
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 10px;">${emoji}</div>
+                <div>${message}</div>
+                <div class="score-number">${correct}/${total}</div>
+                <div style="margin-top: 10px; color: #666;">${percentage}% correcto</div>
+            `;
+            scoreDiv.classList.add('show');
+        }
+
+        function resetExercises() {
+            answersChecked = false;
+            
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                
+                exerciseDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.classList.remove('show');
+                
+                // Reset all radio buttons and option styles
+                ex.options.forEach((_, optIndex) => {
+                    const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                    optionLabel.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    const radio = document.querySelector(`input[name="q${index}"][value="${optIndex}"]`);
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    }
+                });
+            });
+
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.classList.remove('show');
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0/30';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize exercises on page load
+        createExercises();
+    </script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will vs Be Going To - B1 Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #4facfe;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .instructions {
+            background: #e3f5ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #4facfe;
+        }
+
+        .instructions h3 {
+            color: #4facfe;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .exercise {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .exercise:hover {
+            background: #f5f5f5;
+        }
+
+        .exercise.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .exercise.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #4facfe;
+            margin-bottom: 10px;
+        }
+
+        .sentence {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            border-color: #4facfe;
+            background: #e3f5ff;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option.selected {
+            border-color: #4facfe;
+            background: #e3f5ff;
+        }
+
+        .option.correct-answer {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.wrong-answer {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            padding: 20px;
+            background: #e3f5ff;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 2em;
+            color: #4facfe;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Will vs Be Going To</h1>
+        <p class="subtitle">Nivel B1 - 30 Situaciones Prácticas</p>
+
+        <div class="instructions">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Usa <strong>WILL</strong> para: decisiones espontáneas, promesas, predicciones sin evidencia, ofertas</li>
+                <li>Usa <strong>BE GOING TO</strong> para: planes previos, intenciones, predicciones con evidencia visible</li>
+                <li>Lee cada situación cuidadosamente - el contexto es clave</li>
+                <li>Elige la opción más apropiada según la situación</li>
+                <li>Haz clic en "Comprobar Respuestas" al terminar</li>
+            </ul>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0/30</div>
+        </div>
+
+        <div id="exercises"></div>
+
+        <div class="button-container">
+            <button onclick="checkAnswers()">✓ Comprobar Respuestas</button>
+            <button class="reset-btn" onclick="resetExercises()">↺ Reiniciar</button>
+        </div>
+
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            { 
+                sentence: "A: The phone is ringing! B: I ___ it.", 
+                options: ["will answer", "am going to answer", "answer", "answered"],
+                answer: 0, 
+                explanation: "Decisión espontánea en el momento → WILL" 
+            },
+            { 
+                sentence: "Look at those dark clouds! It ___.", 
+                options: ["will rain", "is going to rain", "rains", "rained"],
+                answer: 1, 
+                explanation: "Predicción con evidencia visible (las nubes) → BE GOING TO" 
+            },
+            { 
+                sentence: "I've decided. I ___ a new car next month.", 
+                options: ["will buy", "am going to buy", "buy", "bought"],
+                answer: 1, 
+                explanation: "Decisión previa/plan ya hecho → BE GOING TO" 
+            },
+            { 
+                sentence: "Don't worry about the dishes. I ___ them for you.", 
+                options: ["will do", "am going to do", "do", "did"],
+                answer: 0, 
+                explanation: "Oferta espontánea/ayuda → WILL" 
+            },
+            { 
+                sentence: "We ___ our grandparents this weekend. We bought the train tickets yesterday.", 
+                options: ["will visit", "are going to visit", "visit", "visited"],
+                answer: 1, 
+                explanation: "Plan previo con preparación (billetes comprados) → BE GOING TO" 
+            },
+            { 
+                sentence: "I think technology ___ our lives easier in the future.", 
+                options: ["will make", "is going to make", "makes", "made"],
+                answer: 0, 
+                explanation: "Predicción/opinión sin evidencia ('I think') → WILL" 
+            },
+            { 
+                sentence: "Be careful! You ___ fall!", 
+                options: ["will", "are going to", "can", "did"],
+                answer: 1, 
+                explanation: "Advertencia con evidencia inmediata (situación peligrosa visible) → BE GOING TO" 
+            },
+            { 
+                sentence: "A: I'm really thirsty. B: I ___ you some water.", 
+                options: ["will get", "am going to get", "get", "got"],
+                answer: 0, 
+                explanation: "Oferta espontánea como respuesta → WILL" 
+            },
+            { 
+                sentence: "She ___ a doctor when she finishes university. She's studying medicine now.", 
+                options: ["will be", "is going to be", "is", "was"],
+                answer: 1, 
+                explanation: "Intención clara/plan de vida en progreso → BE GOING TO" 
+            },
+            { 
+                sentence: "I promise I ___ tell anyone your secret.", 
+                options: ["won't", "am not going to", "don't", "didn't"],
+                answer: 0, 
+                explanation: "Promesa → WILL (won't = will not)" 
+            },
+            { 
+                sentence: "Watch out! That shelf ___ collapse!", 
+                options: ["will", "is going to", "does", "did"],
+                answer: 1, 
+                explanation: "Predicción inmediata con evidencia visible → BE GOING TO" 
+            },
+            { 
+                sentence: "Maybe it ___ snow tomorrow. Who knows?", 
+                options: ["will", "is going to", "does", "did"],
+                answer: 0, 
+                explanation: "Predicción incierta ('maybe', 'who knows') → WILL" 
+            },
+            { 
+                sentence: "I ___ start going to the gym next week. I've already signed up.", 
+                options: ["will", "am going to", "do", "did"],
+                answer: 1, 
+                explanation: "Plan hecho (ya inscrito) → BE GOING TO" 
+            },
+            { 
+                sentence: "A: We don't have any milk. B: Don't worry, I ___ buy some on my way home.", 
+                options: ["will", "am going to", "do", "did"],
+                answer: 0, 
+                explanation: "Decisión espontánea al descubrir el problema → WILL" 
+            },
+            { 
+                sentence: "According to the weather forecast, it ___ sunny all week.", 
+                options: ["will be", "is going to be", "is", "was"],
+                answer: 0, 
+                explanation: "Predicción formal/pronóstico → WILL (ambas posibles, pero WILL más formal)" 
+            },
+            { 
+                sentence: "My sister is pregnant. She ___ a baby in June!", 
+                options: ["will have", "is going to have", "has", "had"],
+                answer: 1, 
+                explanation: "Evento futuro con evidencia clara (embarazo) → BE GOING TO" 
+            },
+            { 
+                sentence: "I think Real Madrid ___ the match tonight.", 
+                options: ["will win", "is going to win", "wins", "won"],
+                answer: 0, 
+                explanation: "Opinión/predicción sin evidencia ('I think') → WILL" 
+            },
+            { 
+                sentence: "Look at the time! We ___ late for the meeting!", 
+                options: ["will be", "are going to be", "are", "were"],
+                answer: 1, 
+                explanation: "Evidencia presente (la hora) indica resultado futuro → BE GOING TO" 
+            },
+            { 
+                sentence: "A: I can't open this jar. B: Give it to me. I ___ try.", 
+                options: ["will", "am going to", "do", "did"],
+                answer: 0, 
+                explanation: "Oferta espontánea de ayuda → WILL" 
+            },
+            { 
+                sentence: "They ___ married next summer. They've already booked the venue.", 
+                options: ["will get", "are going to get", "get", "got"],
+                answer: 1, 
+                explanation: "Plan previo con preparativos hechos → BE GOING TO" 
+            },
+            { 
+                sentence: "One day, humans ___ live on Mars.", 
+                options: ["will", "are going to", "do", "did"],
+                answer: 0, 
+                explanation: "Predicción lejana/especulación futura ('one day') → WILL" 
+            },
+            { 
+                sentence: "She's carrying too many bags. She ___ drop them!", 
+                options: ["will", "is going to", "does", "did"],
+                answer: 1, 
+                explanation: "Predicción inmediata basada en lo que veo → BE GOING TO" 
+            },
+            { 
+                sentence: "I ___ help you with your homework if you want.", 
+                options: ["will", "am going to", "do", "did"],
+                answer: 0, 
+                explanation: "Oferta condicional ('if you want') → WILL" 
+            },
+            { 
+                sentence: "We ___ move to Canada next year. We've applied for visas.", 
+                options: ["will", "are going to", "do", "did"],
+                answer: 1, 
+                explanation: "Plan en marcha (solicitud de visas) → BE GOING TO" 
+            },
+            { 
+                sentence: "I'm sure you ___ pass the exam. You've studied so hard!", 
+                options: ["will", "are going to", "do", "did"],
+                answer: 0, 
+                explanation: "Predicción/seguridad ('I'm sure') → WILL" 
+            },
+            { 
+                sentence: "Hurry up! The train ___ leave in five minutes!", 
+                options: ["will", "is going to", "does", "did"],
+                answer: 1, 
+                explanation: "Evento programado inminente → BE GOING TO" 
+            },
+            { 
+                sentence: "A: Why are you wearing your running shoes? B: I ___ for a run.", 
+                options: ["will go", "am going to go", "go", "went"],
+                answer: 1, 
+                explanation: "Intención clara (preparación visible) → BE GOING TO" 
+            },
+            { 
+                sentence: "Probably, robots ___ do most jobs in 50 years.", 
+                options: ["will", "are going to", "do", "did"],
+                answer: 0, 
+                explanation: "Predicción lejana con incertidumbre ('probably') → WILL" 
+            },
+            { 
+                sentence: "This coffee is too hot! I ___ burn my tongue!", 
+                options: ["will", "am going to", "do", "did"],
+                answer: 1, 
+                explanation: "Predicción inmediata con evidencia (café caliente) → BE GOING TO" 
+            },
+            { 
+                sentence: "When I retire, I ___ travel around the world.", 
+                options: ["will", "am going to", "do", "did"],
+                answer: 0, 
+                explanation: "Promesa/predicción personal futura ('when') → WILL" 
+            }
+        ];
+
+        let answersChecked = false;
+
+        function createExercises() {
+            const container = document.getElementById('exercises');
+            exercises.forEach((ex, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise';
+                div.id = `ex${index}`;
+                
+                let optionsHTML = '';
+                ex.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <label class="option" id="option${index}_${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}" onchange="selectOption(${index}, ${optIndex})">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="exercise-number">Situación ${index + 1}</div>
+                    <div class="sentence">${ex.sentence}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(exerciseIndex, optionIndex) {
+            // Remove selected class from all options in this exercise
+            exercises[exerciseIndex].options.forEach((_, i) => {
+                const optionLabel = document.getElementById(`option${exerciseIndex}_${i}`);
+                optionLabel.classList.remove('selected');
+            });
+            
+            // Add selected class to chosen option
+            const selectedOption = document.getElementById(`option${exerciseIndex}_${optionIndex}`);
+            selectedOption.classList.add('selected');
+        }
+
+        function checkAnswers() {
+            answersChecked = true;
+            let correct = 0;
+            const total = exercises.length;
+
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                const selectedRadio = document.querySelector(`input[name="q${index}"]:checked`);
+                
+                if (selectedRadio) {
+                    const userAnswer = parseInt(selectedRadio.value);
+                    const isCorrect = (userAnswer === ex.answer);
+
+                    // Highlight all options
+                    ex.options.forEach((_, optIndex) => {
+                        const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                        optionLabel.classList.remove('selected');
+                        
+                        if (optIndex === ex.answer) {
+                            optionLabel.classList.add('correct-answer');
+                        } else if (optIndex === userAnswer && !isCorrect) {
+                            optionLabel.classList.add('wrong-answer');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correct++;
+                        exerciseDiv.classList.remove('incorrect');
+                        exerciseDiv.classList.add('correct');
+                        feedbackDiv.className = 'feedback correct show';
+                        feedbackDiv.innerHTML = `✓ ¡Correcto! ${ex.explanation}`;
+                    } else {
+                        exerciseDiv.classList.remove('correct');
+                        exerciseDiv.classList.add('incorrect');
+                        feedbackDiv.className = 'feedback incorrect show';
+                        feedbackDiv.innerHTML = `✗ Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    }
+                } else {
+                    // No answer selected
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    feedbackDiv.innerHTML = `✗ No has seleccionado ninguna opción. Respuesta correcta: <strong>${ex.options[ex.answer]}</strong>. ${ex.explanation}`;
+                    
+                    // Highlight correct answer
+                    const correctOption = document.getElementById(`option${index}_${ex.answer}`);
+                    correctOption.classList.add('correct-answer');
+                }
+            });
+
+            updateProgress(correct, total);
+            showScore(correct, total);
+            
+            // Disable all radio buttons after checking
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateProgress(correct, total) {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (correct / total) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${correct}/${total}`;
+        }
+
+        function showScore(correct, total) {
+            const scoreDiv = document.getElementById('score');
+            const percentage = Math.round((correct / total) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = '¡Excelente trabajo!';
+                emoji = '🌟';
+            } else if (percentage >= 75) {
+                message = '¡Muy bien!';
+                emoji = '👏';
+            } else if (percentage >= 60) {
+                message = '¡Buen intento!';
+                emoji = '👍';
+            } else {
+                message = 'Sigue practicando';
+                emoji = '💪';
+            }
+
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 10px;">${emoji}</div>
+                <div>${message}</div>
+                <div class="score-number">${correct}/${total}</div>
+                <div style="margin-top: 10px; color: #666;">${percentage}% correcto</div>
+            `;
+            scoreDiv.classList.add('show');
+        }
+
+        function resetExercises() {
+            answersChecked = false;
+            
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                
+                exerciseDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.classList.remove('show');
+                
+                // Reset all radio buttons and option styles
+                ex.options.forEach((_, optIndex) => {
+                    const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                    optionLabel.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    const radio = document.querySelector(`input[name="q${index}"][value="${optIndex}"]`);
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    }
+                });
+            });
+
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.classList.remove('show');
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0/30';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize exercises on page load
+        createExercises();
+    </script>
+</body>
+</html>

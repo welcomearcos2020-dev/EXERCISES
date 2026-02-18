@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reported Speech - B1/B2 Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #ff8c42;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .instructions {
+            background: #fff8f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ff8c42;
+        }
+
+        .instructions h3 {
+            color: #ff8c42;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        .grammar-guide {
+            background: #e6f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #40a9ff;
+        }
+
+        .grammar-guide h4 {
+            color: #ff8c42;
+            margin-bottom: 10px;
+        }
+
+        .rule-section {
+            margin: 10px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .rule-section strong {
+            color: #ff8c42;
+        }
+
+        .changes-table {
+            margin: 10px 0;
+            font-size: 0.85em;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #ffecd2 0%, #fcb69f 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .exercise {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .exercise:hover {
+            background: #f5f5f5;
+        }
+
+        .exercise.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .exercise.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #ff8c42;
+            margin-bottom: 10px;
+        }
+
+        .direct-speech {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #fff8f0;
+            border-left: 3px solid #ff8c42;
+            border-radius: 5px;
+            font-style: italic;
+        }
+
+        .prompt {
+            font-size: 1em;
+            margin-bottom: 15px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            border-color: #ff8c42;
+            background: #fff8f0;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option.selected {
+            border-color: #ff8c42;
+            background: #fff8f0;
+        }
+
+        .option.correct-answer {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.wrong-answer {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 140, 66, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff8f0;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score.show {
+            display: block;
+        }
+
+        .score-number {
+            font-size: 2em;
+            color: #ff8c42;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Reported Speech</h1>
+        <p class="subtitle">Nivel B1/B2 - 30 Ejercicios de Estilo Indirecto</p>
+
+        <div class="grammar-guide">
+            <h4>📚 Guía de Reported Speech:</h4>
+            <div class="rule-section">
+                <strong>Afirmaciones:</strong> say/tell + (that) + cambios necesarios
+            </div>
+            <div class="rule-section">
+                <strong>Preguntas:</strong> ask/want to know + if/whether (Yes/No) o question word + cambios
+            </div>
+            <div class="rule-section">
+                <strong>Órdenes:</strong> tell/ask someone + to + infinitivo
+            </div>
+            <div class="changes-table">
+                <strong>Cambios de tiempo:</strong> present → past | past → past perfect | will → would<br>
+                <strong>Cambios de lugar/tiempo:</strong> today → that day | yesterday → the day before | here → there | this → that
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Lee la frase en <strong>estilo directo</strong> (con comillas)</li>
+                <li>Elige la transformación correcta a <strong>estilo indirecto</strong></li>
+                <li>Recuerda cambiar: tiempos verbales, pronombres, expresiones de tiempo/lugar</li>
+                <li>Usa <strong>said</strong> (sin objeto) o <strong>told + objeto</strong></li>
+                <li>En preguntas: orden de sujeto + verbo (no inversión)</li>
+                <li>Haz clic en "Comprobar Respuestas" al terminar</li>
+            </ul>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0/30</div>
+        </div>
+
+        <div id="exercises"></div>
+
+        <div class="button-container">
+            <button onclick="checkAnswers()">✓ Comprobar Respuestas</button>
+            <button class="reset-btn" onclick="resetExercises()">↺ Reiniciar</button>
+        </div>
+
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            { 
+                direct: '"I am tired," she said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "She said that she is tired.",
+                    "She said that she was tired.",
+                    "She told that she was tired.",
+                    "She said me that she was tired."
+                ],
+                answer: 1, 
+                explanation: "Present → Past (am → was) | Use 'said' (no objeto directo)" 
+            },
+            { 
+                direct: '"I will call you tomorrow," he said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "He said he will call me tomorrow.",
+                    "He said he would call me tomorrow.",
+                    "He said he would call me the next day.",
+                    "He told he would call me the next day."
+                ],
+                answer: 2, 
+                explanation: "will → would | tomorrow → the next day" 
+            },
+            { 
+                direct: '"Where do you live?" she asked me.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "She asked me where do I live.",
+                    "She asked me where I lived.",
+                    "She asked me where did I live.",
+                    "She told me where I lived."
+                ],
+                answer: 1, 
+                explanation: "Wh-question: ask + where + sujeto + verbo (sin inversión) | present → past" 
+            },
+            { 
+                direct: '"Don\'t be late!" my mother told me.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "My mother told me don't be late.",
+                    "My mother told me not be late.",
+                    "My mother told me not to be late.",
+                    "My mother said me not to be late."
+                ],
+                answer: 2, 
+                explanation: "Orden negativa: told + objeto + not to + infinitivo" 
+            },
+            { 
+                direct: '"I have finished my homework," Tom said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "Tom said he has finished his homework.",
+                    "Tom said he finished his homework.",
+                    "Tom said he had finished his homework.",
+                    "Tom told he had finished his homework."
+                ],
+                answer: 2, 
+                explanation: "Present Perfect → Past Perfect (have finished → had finished)" 
+            },
+            { 
+                direct: '"Can you help me?" she asked.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "She asked if I can help her.",
+                    "She asked if I could help her.",
+                    "She asked that I could help her.",
+                    "She told if I could help her."
+                ],
+                answer: 1, 
+                explanation: "Yes/No question: asked if/whether | can → could | me → her" 
+            },
+            { 
+                direct: '"I saw the movie yesterday," he said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "He said he saw the movie yesterday.",
+                    "He said he had seen the movie yesterday.",
+                    "He said he had seen the movie the day before.",
+                    "He told he had seen the movie the day before."
+                ],
+                answer: 2, 
+                explanation: "Past Simple → Past Perfect | yesterday → the day before" 
+            },
+            { 
+                direct: '"Close the door," the teacher said to us.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "The teacher told us close the door.",
+                    "The teacher told us to close the door.",
+                    "The teacher said us to close the door.",
+                    "The teacher asked to close the door."
+                ],
+                answer: 1, 
+                explanation: "Orden: told + objeto + to + infinitivo" 
+            },
+            { 
+                direct: '"I am studying English now," Maria said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "Maria said she is studying English now.",
+                    "Maria said she was studying English then.",
+                    "Maria told she was studying English then.",
+                    "Maria said she had studied English then."
+                ],
+                answer: 1, 
+                explanation: "Present Continuous → Past Continuous | now → then" 
+            },
+            { 
+                direct: '"Have you ever been to Paris?" he asked me.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "He asked me if I have ever been to Paris.",
+                    "He asked me if I had ever been to Paris.",
+                    "He asked me have I ever been to Paris.",
+                    "He told me if I had ever been to Paris."
+                ],
+                answer: 1, 
+                explanation: "Yes/No question: if | Present Perfect → Past Perfect" 
+            },
+            { 
+                direct: '"I can\'t come to the party," she said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "She said she can't come to the party.",
+                    "She said she couldn't come to the party.",
+                    "She told she couldn't come to the party.",
+                    "She said me she couldn't come to the party."
+                ],
+                answer: 1, 
+                explanation: "can't → couldn't" 
+            },
+            { 
+                direct: '"What time is it?" John asked.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "John asked what time is it.",
+                    "John asked what time it was.",
+                    "John asked what time was it.",
+                    "John told what time it was."
+                ],
+                answer: 1, 
+                explanation: "Wh-question: what time + sujeto + verbo | is → was" 
+            },
+            { 
+                direct: '"Please sit down," he said to me.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "He told me sit down.",
+                    "He asked me to sit down.",
+                    "He said me to sit down.",
+                    "He told to sit down."
+                ],
+                answer: 1, 
+                explanation: "Petición educada (please): asked + objeto + to + infinitivo" 
+            },
+            { 
+                direct: '"I will be late," Sarah told her boss.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "Sarah told her boss she will be late.",
+                    "Sarah told her boss she would be late.",
+                    "Sarah said her boss she would be late.",
+                    "Sarah told to her boss she would be late."
+                ],
+                answer: 1, 
+                explanation: "will → would | 'told' requiere objeto directo (her boss)" 
+            },
+            { 
+                direct: '"Did you finish the report?" my manager asked.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "My manager asked if I finished the report.",
+                    "My manager asked if I had finished the report.",
+                    "My manager asked did I finish the report.",
+                    "My manager told if I had finished the report."
+                ],
+                answer: 1, 
+                explanation: "Yes/No question: if | Past Simple → Past Perfect" 
+            },
+            { 
+                direct: '"I don\'t like coffee," he said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "He said he doesn't like coffee.",
+                    "He said he didn't like coffee.",
+                    "He told he didn't like coffee.",
+                    "He said me he didn't like coffee."
+                ],
+                answer: 1, 
+                explanation: "Present Simple negative → Past Simple negative" 
+            },
+            { 
+                direct: '"This book is very interesting," Anna said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "Anna said this book is very interesting.",
+                    "Anna said that book was very interesting.",
+                    "Anna told that book was very interesting.",
+                    "Anna said this book was very interesting."
+                ],
+                answer: 1, 
+                explanation: "this → that | is → was" 
+            },
+            { 
+                direct: '"When will you arrive?" she asked him.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "She asked him when he will arrive.",
+                    "She asked him when will he arrive.",
+                    "She asked him when he would arrive.",
+                    "She told him when he would arrive."
+                ],
+                answer: 2, 
+                explanation: "Wh-question + will → would" 
+            },
+            { 
+                direct: '"Don\'t forget to lock the door," Mom said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "Mom told me don't forget to lock the door.",
+                    "Mom told me not to forget to lock the door.",
+                    "Mom said me not to forget to lock the door.",
+                    "Mom asked not to forget to lock the door."
+                ],
+                answer: 1, 
+                explanation: "Orden negativa: told + objeto + not to + infinitivo" 
+            },
+            { 
+                direct: '"I am going to the gym," Peter said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "Peter said he is going to the gym.",
+                    "Peter said he was going to the gym.",
+                    "Peter told he was going to the gym.",
+                    "Peter said he went to the gym."
+                ],
+                answer: 1, 
+                explanation: "Present Continuous → Past Continuous" 
+            },
+            { 
+                direct: '"Are you coming to the party?" they asked us.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "They asked us if we are coming to the party.",
+                    "They asked us if we were coming to the party.",
+                    "They asked us are we coming to the party.",
+                    "They told us if we were coming to the party."
+                ],
+                answer: 1, 
+                explanation: "Yes/No question: if | Present Continuous → Past Continuous" 
+            },
+            { 
+                direct: '"I have never tried sushi," she said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "She said she has never tried sushi.",
+                    "She said she had never tried sushi.",
+                    "She told she had never tried sushi.",
+                    "She said she never tried sushi."
+                ],
+                answer: 1, 
+                explanation: "Present Perfect → Past Perfect" 
+            },
+            { 
+                direct: '"Where are you going?" my dad asked me.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "My dad asked me where I am going.",
+                    "My dad asked me where was I going.",
+                    "My dad asked me where I was going.",
+                    "My dad told me where I was going."
+                ],
+                answer: 2, 
+                explanation: "Wh-question: where + sujeto + verbo | Present Continuous → Past Continuous" 
+            },
+            { 
+                direct: '"Turn off your phone," the pilot told us.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "The pilot told us turn off our phones.",
+                    "The pilot told us to turn off our phones.",
+                    "The pilot said us to turn off our phones.",
+                    "The pilot asked turn off our phones."
+                ],
+                answer: 1, 
+                explanation: "Orden: told + objeto + to + infinitivo | your → our" 
+            },
+            { 
+                direct: '"I can speak three languages," he said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "He said he can speak three languages.",
+                    "He said he could speak three languages.",
+                    "He told he could speak three languages.",
+                    "He said he speaks three languages."
+                ],
+                answer: 1, 
+                explanation: "can → could" 
+            },
+            { 
+                direct: '"Why are you crying?" she asked the child.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "She asked the child why he is crying.",
+                    "She asked the child why was he crying.",
+                    "She asked the child why he was crying.",
+                    "She told the child why he was crying."
+                ],
+                answer: 2, 
+                explanation: "Wh-question: why + sujeto + verbo | Present Continuous → Past Continuous" 
+            },
+            { 
+                direct: '"I have been waiting for an hour," Tom said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "Tom said he has been waiting for an hour.",
+                    "Tom said he was waiting for an hour.",
+                    "Tom said he had been waiting for an hour.",
+                    "Tom told he had been waiting for an hour."
+                ],
+                answer: 2, 
+                explanation: "Present Perfect Continuous → Past Perfect Continuous" 
+            },
+            { 
+                direct: '"Do you want some coffee?" she asked him.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "She asked him if he wants some coffee.",
+                    "She asked him if he wanted some coffee.",
+                    "She asked him do he want some coffee.",
+                    "She told him if he wanted some coffee."
+                ],
+                answer: 1, 
+                explanation: "Yes/No question: if | Present Simple → Past Simple" 
+            },
+            { 
+                direct: '"I may be late," she said.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "She said she may be late.",
+                    "She said she might be late.",
+                    "She told she might be late.",
+                    "She said she would be late."
+                ],
+                answer: 1, 
+                explanation: "may → might" 
+            },
+            { 
+                direct: '"Stand up," the teacher told the students.',
+                prompt: "Transform to reported speech:",
+                options: [
+                    "The teacher told the students stand up.",
+                    "The teacher told the students to stand up.",
+                    "The teacher said the students to stand up.",
+                    "The teacher asked to stand up."
+                ],
+                answer: 1, 
+                explanation: "Orden: told + objeto + to + infinitivo" 
+            }
+        ];
+
+        let answersChecked = false;
+
+        function createExercises() {
+            const container = document.getElementById('exercises');
+            exercises.forEach((ex, index) => {
+                const div = document.createElement('div');
+                div.className = 'exercise';
+                div.id = `ex${index}`;
+                
+                let optionsHTML = '';
+                ex.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <label class="option" id="option${index}_${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}" onchange="selectOption(${index}, ${optIndex})">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="exercise-number">Ejercicio ${index + 1}</div>
+                    <div class="direct-speech">${ex.direct}</div>
+                    <div class="prompt">${ex.prompt}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback${index}"></div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(exerciseIndex, optionIndex) {
+            // Remove selected class from all options in this exercise
+            exercises[exerciseIndex].options.forEach((_, i) => {
+                const optionLabel = document.getElementById(`option${exerciseIndex}_${i}`);
+                optionLabel.classList.remove('selected');
+            });
+            
+            // Add selected class to chosen option
+            const selectedOption = document.getElementById(`option${exerciseIndex}_${optionIndex}`);
+            selectedOption.classList.add('selected');
+        }
+
+        function checkAnswers() {
+            answersChecked = true;
+            let correct = 0;
+            const total = exercises.length;
+
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                const selectedRadio = document.querySelector(`input[name="q${index}"]:checked`);
+                
+                if (selectedRadio) {
+                    const userAnswer = parseInt(selectedRadio.value);
+                    const isCorrect = (userAnswer === ex.answer);
+
+                    // Highlight all options
+                    ex.options.forEach((_, optIndex) => {
+                        const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                        optionLabel.classList.remove('selected');
+                        
+                        if (optIndex === ex.answer) {
+                            optionLabel.classList.add('correct-answer');
+                        } else if (optIndex === userAnswer && !isCorrect) {
+                            optionLabel.classList.add('wrong-answer');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        correct++;
+                        exerciseDiv.classList.remove('incorrect');
+                        exerciseDiv.classList.add('correct');
+                        feedbackDiv.className = 'feedback correct show';
+                        feedbackDiv.innerHTML = `✓ ¡Correcto! ${ex.explanation}`;
+                    } else {
+                        exerciseDiv.classList.remove('correct');
+                        exerciseDiv.classList.add('incorrect');
+                        feedbackDiv.className = 'feedback incorrect show';
+                        feedbackDiv.innerHTML = `✗ Respuesta correcta: <strong>${ex.options[ex.answer]}</strong><br>${ex.explanation}`;
+                    }
+                } else {
+                    // No answer selected
+                    exerciseDiv.classList.add('incorrect');
+                    feedbackDiv.className = 'feedback incorrect show';
+                    feedbackDiv.innerHTML = `✗ No has seleccionado ninguna opción. Respuesta correcta: <strong>${ex.options[ex.answer]}</strong><br>${ex.explanation}`;
+                    
+                    // Highlight correct answer
+                    const correctOption = document.getElementById(`option${index}_${ex.answer}`);
+                    correctOption.classList.add('correct-answer');
+                }
+            });
+
+            updateProgress(correct, total);
+            showScore(correct, total);
+            
+            // Disable all radio buttons after checking
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateProgress(correct, total) {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (correct / total) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${correct}/${total}`;
+        }
+
+        function showScore(correct, total) {
+            const scoreDiv = document.getElementById('score');
+            const percentage = Math.round((correct / total) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = '¡Excelente trabajo!';
+                emoji = '🌟';
+            } else if (percentage >= 75) {
+                message = '¡Muy bien!';
+                emoji = '👏';
+            } else if (percentage >= 60) {
+                message = '¡Buen intento!';
+                emoji = '👍';
+            } else {
+                message = 'Sigue practicando';
+                emoji = '💪';
+            }
+
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 10px;">${emoji}</div>
+                <div>${message}</div>
+                <div class="score-number">${correct}/${total}</div>
+                <div style="margin-top: 10px; color: #666;">${percentage}% correcto</div>
+            `;
+            scoreDiv.classList.add('show');
+        }
+
+        function resetExercises() {
+            answersChecked = false;
+            
+            exercises.forEach((ex, index) => {
+                const exerciseDiv = document.getElementById(`ex${index}`);
+                const feedbackDiv = document.getElementById(`feedback${index}`);
+                
+                exerciseDiv.classList.remove('correct', 'incorrect');
+                feedbackDiv.classList.remove('show');
+                
+                // Reset all radio buttons and option styles
+                ex.options.forEach((_, optIndex) => {
+                    const optionLabel = document.getElementById(`option${index}_${optIndex}`);
+                    optionLabel.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                    
+                    const radio = document.querySelector(`input[name="q${index}"][value="${optIndex}"]`);
+                    if (radio) {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    }
+                });
+            });
+
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.classList.remove('show');
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0/30';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize exercises on page load
+        createExercises();
+    </script>
+</body>
+</html>
